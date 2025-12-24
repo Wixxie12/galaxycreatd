@@ -1,0 +1,597 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Население - GalaxyCreat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://rudalle.ru/api/image/proxy/b83572f7-2d59-4df3-ad0e-fb046be4c634;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body.population-page {
+            background: linear-gradient(rgba(5, 5, 16, 0.85), rgba(5, 5, 16, 0.9)), url('https://rudalle.ru/api/image/proxy/b83572f7-2d59-4df3-ad0e-fb046be4c634');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        .population-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .population-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #0ff0fc;
+            text-shadow: 0 0 10px rgba(15, 240, 252, 0.5);
+        }
+
+        .population-subtitle {
+            text-align: center;
+            color: #b0b0d0;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .races-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .race-card {
+            background: rgba(10, 20, 40, 0.8);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(15, 240, 252, 0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+            .race-card:hover {
+                transform: translateY(-5px);
+                border-color: #ff00ff;
+                box-shadow: 0 10px 25px rgba(255, 0, 255, 0.2);
+            }
+
+        .race-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+
+        .race-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 2px solid rgba(255, 0, 255, 0.5);
+        }
+
+        .race-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            color: #fff;
+        }
+
+        .slider-container {
+            margin: 1.5rem 0;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: #b0b0d0;
+        }
+
+        .slider-value {
+            color: #0ff0fc;
+            font-weight: 600;
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            -webkit-appearance: none;
+            background: rgba(20, 25, 50, 0.7);
+            border-radius: 4px;
+            outline: none;
+        }
+
+            .slider::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                background: linear-gradient(45deg, #0ff0fc, #ff00ff);
+                cursor: pointer;
+                border: 2px solid #000;
+            }
+
+            .slider::-moz-range-thumb {
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                background: linear-gradient(45deg, #0ff0fc, #ff00ff);
+                cursor: pointer;
+                border: 2px solid #000;
+            }
+
+        .total-population {
+            background: rgba(20, 30, 60, 0.9);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            border: 2px solid rgba(255, 0, 255, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .total-label {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .total-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: #0ff0fc;
+        }
+
+        .warning {
+            color: #ff5555;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .add-race-section {
+            background: rgba(15, 25, 50, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 3rem;
+            border: 2px dashed rgba(15, 240, 252, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .add-race-title {
+            color: #0ff0fc;
+            margin-bottom: 1.5rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+        }
+
+        .add-race-inputs {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .add-race-inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .add-race-button {
+            background: rgba(255, 0, 255, 0.2);
+            color: #ff00ff;
+            border: 2px solid #ff00ff;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+            .add-race-button:hover {
+                background: rgba(255, 0, 255, 0.4);
+                transform: translateY(-2px);
+            }
+
+        .custom-races-container {
+            margin-top: 2rem;
+        }
+
+        .custom-race-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(20, 30, 60, 0.6);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            border-left: 4px solid #ff00ff;
+        }
+
+        .custom-race-name {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .custom-race-count {
+            color: #0ff0fc;
+            font-weight: 600;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+        }
+
+        .nav-button {
+            padding: 1rem 2rem;
+            background: rgba(20, 25, 50, 0.7);
+            border: 2px solid rgba(15, 240, 252, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .nav-button:hover {
+                border-color: #ff00ff;
+                transform: translateY(-2px);
+            }
+
+        .next-button {
+            background: linear-gradient(45deg, #0ff0fc, #ff00ff);
+            color: #000;
+        }
+
+            .next-button:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+    </style>
+</head>
+<body class="population-page">
+    <header class="main-header">
+        <div class="logo-container">
+            <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 1rem;">
+                <div class="logo-circle">
+                    <img src="images/logo.jpg" alt="GalaxyCreat Logo" class="logo-img">
+                    <div class="logo-glow-effect"></div>
+                </div>
+                <span class="logo-text">GalaxyCreat</span>
+            </a>
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html" class="nav-btn">Главная</a>
+            <a href="account.html" class="nav-btn">Аккаунт</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="population-container">
+            <h1 class="population-title">РАСЫ И НАСЕЛЕНИЕ</h1>
+            <p class="population-subtitle">Настройте численность рас в вашем мире. Минимальная общая численность: 100,000. Максимальная: 1,000,000.</p>
+
+            <div class="races-container">
+                <!-- Люди -->
+                <div class="race-card">
+                    <div class="race-header">
+                        <img src="images/human_icon.jpg" alt="Люди" class="race-icon">
+                        <h3 class="race-name">ЛЮДИ</h3>
+                    </div>
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Численность:</span>
+                            <span class="slider-value" id="humanValue">150,000</span>
+                        </div>
+                        <input type="range"
+                               min="0"
+                               max="500000"
+                               value="150000"
+                               step="1000"
+                               class="slider"
+                               id="humanSlider"
+                               data-race="human">
+                    </div>
+                </div>
+
+                <!-- Эльфы -->
+                <div class="race-card">
+                    <div class="race-header">
+                        <img src="images/elf_icon.jpg" alt="Эльфы" class="race-icon">
+                        <h3 class="race-name">ЭЛЬФЫ</h3>
+                    </div>
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Численность:</span>
+                            <span class="slider-value" id="elfValue">100,000</span>
+                        </div>
+                        <input type="range"
+                               min="0"
+                               max="500000"
+                               value="100000"
+                               step="1000"
+                               class="slider"
+                               id="elfSlider"
+                               data-race="elf">
+                    </div>
+                </div>
+
+                <!-- Вампиры -->
+                <div class="race-card">
+                    <div class="race-header">
+                        <img src="images/vamp_icon.jpg" alt="Вампиры" class="race-icon">
+                        <h3 class="race-name">ВАМПИРЫ</h3>
+                    </div>
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Численность:</span>
+                            <span class="slider-value" id="vampireValue">50,000</span>
+                        </div>
+                        <input type="range"
+                               min="0"
+                               max="500000"
+                               value="50000"
+                               step="1000"
+                               class="slider"
+                               id="vampireSlider"
+                               data-race="vampire">
+                    </div>
+                </div>
+
+                <!-- Феи -->
+                <div class="race-card">
+                    <div class="race-header">
+                        <img src="images/fairy_icon.jpg" alt="Феи" class="race-icon">
+                        <h3 class="race-name">ФЕИ</h3>
+                    </div>
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Численность:</span>
+                            <span class="slider-value" id="fairyValue">75,000</span>
+                        </div>
+                        <input type="range"
+                               min="0"
+                               max="500000"
+                               value="75000"
+                               step="1000"
+                               class="slider"
+                               id="fairySlider"
+                               data-race="fairy">
+                    </div>
+                </div>
+            </div>
+
+            <div class="total-population">
+                <div class="total-label">Общая численность:</div>
+                <div class="total-value" id="totalValue">375,000</div>
+                <div class="warning" id="populationWarning"></div>
+            </div>
+
+            <!-- Добавление пользовательских рас -->
+            <div class="add-race-section">
+                <h3 class="add-race-title">+ ДОБАВИТЬ НОВУЮ РАСУ</h3>
+                <div class="add-race-inputs">
+                    <input type="text"
+                           class="form-input"
+                           id="newRaceName"
+                           placeholder="Название расы (например, Дракониды)">
+                    <input type="number"
+                           class="form-input"
+                           id="newRaceCount"
+                           placeholder="Количество"
+                           min="1000"
+                           max="500000">
+                    <button class="add-race-button" id="addRaceButton">ДОБАВИТЬ</button>
+                </div>
+                <div id="customRacesList" class="custom-races-container">
+                    <!-- Сюда добавляются кастомные расы -->
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <a href="planet-choice.html" class="nav-button">← НАЗАД</a>
+                <button class="nav-button next-button" id="nextButton">ДАЛЕЕ →</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Объект для хранения данных о расах
+        const raceData = {
+            human: { value: 150000, element: 'humanSlider' },
+            elf: { value: 100000, element: 'elfSlider' },
+            vampire: { value: 50000, element: 'vampireSlider' },
+            fairy: { value: 75000, element: 'fairySlider' }
+        };
+
+        const customRaces = [];
+        const MAX_TOTAL = 1000000;
+        const MIN_TOTAL = 100000;
+
+        function formatNumber(num) {
+            return num.toLocaleString('ru-RU');
+        }
+
+        function updateRaceValue(race) {
+            const slider = document.getElementById(race.element);
+            const valueElement = document.getElementById(race.valueElement || `${race.id}Value`);
+            race.value = parseInt(slider.value);
+
+            if (valueElement) {
+                valueElement.textContent = formatNumber(race.value);
+            }
+
+            updateTotal();
+        }
+
+        function updateTotal() {
+            let total = 0;
+
+            // Суммируем основные расы
+            Object.values(raceData).forEach(race => {
+                total += race.value;
+            });
+
+            // Суммируем кастомные расы
+            customRaces.forEach(race => {
+                total += race.count;
+            });
+
+            const totalElement = document.getElementById('totalValue');
+            const warningElement = document.getElementById('populationWarning');
+            const nextButton = document.getElementById('nextButton');
+
+            totalElement.textContent = formatNumber(total);
+
+            if (total > MAX_TOTAL) {
+                warningElement.textContent = `Превышен лимит в ${formatNumber(MAX_TOTAL)} существ!`;
+                warningElement.style.color = '#ff5555';
+                nextButton.disabled = true;
+            } else if (total < MIN_TOTAL) {
+                warningElement.textContent = `Минимум ${formatNumber(MIN_TOTAL)} существ требуется!`;
+                warningElement.style.color = '#ffaa55';
+                nextButton.disabled = true;
+            } else {
+                warningElement.textContent = '';
+                nextButton.disabled = false;
+            }
+        }
+
+        function addCustomRace() {
+            const nameInput = document.getElementById('newRaceName');
+            const countInput = document.getElementById('newRaceCount');
+            const name = nameInput.value.trim();
+            const count = parseInt(countInput.value);
+
+            if (!name || !count) {
+                alert('Заполните все поля!');
+                return;
+            }
+
+            if (count < 1000) {
+                alert('Минимальное количество: 1,000');
+                return;
+            }
+
+            const newRace = {
+                id: 'custom_' + Date.now(),
+                name: name,
+                count: count
+            };
+
+            customRaces.push(newRace);
+
+            // Добавляем в список
+            const list = document.getElementById('customRacesList');
+            const raceElement = document.createElement('div');
+            raceElement.className = 'custom-race-item';
+            raceElement.innerHTML = `
+                    <span class="custom-race-name">${name}</span>
+                    <span class="custom-race-count">${formatNumber(count)}</span>
+                `;
+            list.appendChild(raceElement);
+
+            // Очищаем поля
+            nameInput.value = '';
+            countInput.value = '';
+
+            updateTotal();
+        }
+
+        function saveData() {
+            const populationData = {
+                races: raceData,
+                customRaces: customRaces,
+                total: calculateTotal()
+            };
+
+            localStorage.setItem('populationData', JSON.stringify(populationData));
+            return true;
+        }
+
+        function calculateTotal() {
+            let total = 0;
+            Object.values(raceData).forEach(race => total += race.value);
+            customRaces.forEach(race => total += race.count);
+            return total;
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function () {
+            // Назначаем события слайдерам
+            Object.keys(raceData).forEach(raceKey => {
+                const race = raceData[raceKey];
+                race.id = raceKey;
+                race.valueElement = `${raceKey}Value`;
+
+                const slider = document.getElementById(race.element);
+                slider.addEventListener('input', () => updateRaceValue(race));
+            });
+
+            // Кнопка добавления расы
+            document.getElementById('addRaceButton').addEventListener('click', addCustomRace);
+
+            // Кнопка далее
+            document.getElementById('nextButton').addEventListener('click', function () {
+                if (saveData()) {
+                    // Анимация перехода
+                    document.body.style.opacity = '0.7';
+                    setTimeout(() => {
+                        window.location.href = 'fauna-flora.html';
+                    }, 500);
+                }
+            });
+
+            // Загружаем сохраненные данные, если есть
+            const savedData = localStorage.getItem('populationData');
+            if (savedData) {
+                try {
+                    const data = JSON.parse(savedData);
+                    Object.keys(data.races || {}).forEach(raceKey => {
+                        if (raceData[raceKey]) {
+                            raceData[raceKey].value = data.races[raceKey].value;
+                            const slider = document.getElementById(raceData[raceKey].element);
+                            if (slider) {
+                                slider.value = data.races[raceKey].value;
+                                const valueElement = document.getElementById(`${raceKey}Value`);
+                                if (valueElement) {
+                                    valueElement.textContent = formatNumber(data.races[raceKey].value);
+                                }
+                            }
+                        }
+                    });
+
+                    // Загружаем кастомные расы
+                    if (data.customRaces) {
+                        data.customRaces.forEach(race => {
+                            customRaces.push(race);
+                            const list = document.getElementById('customRacesList');
+                            const raceElement = document.createElement('div');
+                            raceElement.className = 'custom-race-item';
+                            raceElement.innerHTML = `
+                                    <span class="custom-race-name">${race.name}</span>
+                                    <span class="custom-race-count">${formatNumber(race.count)}</span>
+                                `;
+                            list.appendChild(raceElement);
+                        });
+                    }
+
+                    updateTotal();
+                } catch (e) {
+                    console.error('Error loading saved data:', e);
+                }
+            }
+
+            updateTotal();
+        });
+    </script>
+</body>
+</html>

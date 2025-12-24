@@ -1,0 +1,333 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор планеты - GalaxyCreat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body.planet-page {
+            background: linear-gradient(rgba(5, 5, 16, 0.85), rgba(5, 5, 16, 0.9)), url('https://rudalle.ru/api/image/proxy/fb6f8994-99b6-4551-ab9f-d1a49f846713');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        .planet-selection-container {
+            text-align: center;
+            padding: 3rem 2rem;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .planet-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: #0ff0fc;
+            text-shadow: 0 0 15px rgba(15, 240, 252, 0.7);
+        }
+
+        .planet-subtitle {
+            font-size: 1.2rem;
+            color: #b0b0d0;
+            margin-bottom: 4rem;
+            max-width: 600px;
+        }
+
+        .planet-options {
+            display: flex;
+            justify-content: center;
+            gap: 8rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .planet-options {
+                gap: 3rem;
+            }
+        }
+
+        .planet-option {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            cursor: pointer;
+            position: relative;
+            background: #111;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        @media (max-width: 768px) {
+            .planet-option {
+                width: 220px;
+                height: 220px;
+            }
+        }
+
+        .planet-option.selected {
+            border-color: #ff00ff;
+            box-shadow: 0 0 40px rgba(255, 0, 255, 0.7);
+        }
+
+        .planet-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .planet-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-top: 1.5rem;
+            color: #fff;
+        }
+
+        .planet-description {
+            color: #aaa;
+            font-size: 0.95rem;
+            max-width: 300px;
+            margin-top: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .choice-warning {
+            color: #ff5555;
+            margin-top: 2rem;
+            font-style: italic;
+            max-width: 600px;
+        }
+
+        .confirm-button {
+            margin-top: 3rem;
+            padding: 1.2rem 4rem;
+            font-size: 1.3rem;
+            background: linear-gradient(45deg, #0ff0fc, #ff00ff);
+            border: none;
+            border-radius: 12px;
+            color: #000;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0.7;
+        }
+
+            .confirm-button.active {
+                opacity: 1;
+            }
+
+                .confirm-button.active:hover {
+                    transform: scale(1.05);
+                    box-shadow: 0 0 30px rgba(255, 0, 255, 0.8);
+                }
+
+        /* Анимации для планет */
+        .planet-option.viridia {
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Анимация бабочек для Виридии */
+        @keyframes butterfly {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(100px, -100px) rotate(10deg);
+                opacity: 0;
+            }
+        }
+
+        .planet-option.viridia:hover::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle, #ff00ff, transparent);
+            border-radius: 50%;
+            animation: butterfly 2s linear infinite;
+            top: 20%;
+            left: 20%;
+            z-index: 2;
+        }
+
+        .planet-option.viridia:hover::before {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, #0ff0fc, transparent);
+            border-radius: 50%;
+            animation: butterfly 2.5s linear infinite 0.5s;
+            top: 40%;
+            left: 10%;
+            z-index: 2;
+        }
+
+        /* Анимация чернил для Драскоры */
+        @keyframes ink-drop {
+            0% {
+                transform: translateY(-100px) scale(0);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: translateY(100px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        @keyframes ink-splash {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+
+        .planet-option.drascora:hover::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #330033;
+            border-radius: 50%;
+            animation: ink-drop 1.5s ease-in infinite;
+            top: 10%;
+            left: 50%;
+            z-index: 2;
+        }
+
+        .planet-option.drascora:hover::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #660066;
+            border-radius: 50%;
+            animation: ink-splash 1s ease-out infinite 0.2s;
+            top: 60%;
+            left: 30%;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body class="planet-page">
+    <header class="main-header">
+        <div class="logo-container">
+            <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 1rem;">
+                <div class="logo-circle">
+                    <img src="images/logo.jpg" alt="GalaxyCreat Logo" class="logo-img">
+                    <div class="logo-glow-effect"></div>
+                </div>
+                <span class="logo-text">GalaxyCreat</span>
+            </a>
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html" class="nav-btn">Главная</a>
+            <a href="account.html" class="nav-btn">Аккаунт</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="planet-selection-container">
+            <h1 class="planet-title">ВЫБЕРИТЕ ПЛАНЕТУ</h1>
+            <p class="planet-subtitle">Это решение определит фундаментальные свойства вашей вселенной: климат, ресурсы и основную экосистему. Выбирайте с умом.</p>
+
+            <div class="planet-options">
+                <!-- Виридия -->
+                <div class="planet-option viridia" data-planet="viridia">
+                    <img src="images/zelen.jpg" alt="Виридия" class="planet-image">
+                    <h3 class="planet-name">ВИРИДИЯ</h3>
+                    <p class="planet-description">Планета, богатая жизнью и разнообразной растительностью. Леса, покрывающие континенты, полны ярких красок и магических существ.</p>
+                </div>
+
+                <!-- Драскора -->
+                <div class="planet-option drascora" data-planet="drascora">
+                    <img src="images/black.jpg" alt="Драскора" class="planet-image">
+                    <h3 class="planet-name">ДРАСКОРА</h3>
+                    <p class="planet-description">Суровый мир с развитой геотермальной активностью и богатыми минеральными залежами. Растительность скудна, но уникальна.</p>
+                </div>
+            </div>
+
+            <p class="choice-warning">Внимание! Выбор планеты также скажется на типах существ, которые смогут на ней эволюционировать, и на доступных технологических путях развития. Отменить этот выбор будет невозможно.</p>
+
+            <button class="confirm-button" id="confirmPlanet" disabled>ПОДТВЕРДИТЬ ВЫБОР</button>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const planetOptions = document.querySelectorAll('.planet-option');
+            const confirmButton = document.getElementById('confirmPlanet');
+            let selectedPlanet = null;
+
+            planetOptions.forEach(planet => {
+                planet.addEventListener('click', function () {
+                    // Снимаем выделение со всех планет
+                    planetOptions.forEach(p => p.classList.remove('selected'));
+                    // Выделяем выбранную
+                    this.classList.add('selected');
+                    selectedPlanet = this.getAttribute('data-planet');
+
+                    // Активируем кнопку подтверждения
+                    confirmButton.disabled = false;
+                    confirmButton.classList.add('active');
+                    confirmButton.textContent = `ВЫБРАТЬ ${this.querySelector('.planet-name').textContent}`;
+                });
+            });
+
+            confirmButton.addEventListener('click', function () {
+                if (!selectedPlanet) return;
+
+                // Сохраняем выбор в localStorage
+                localStorage.setItem('selectedPlanet', selectedPlanet);
+
+                // Анимация перехода
+                document.body.style.opacity = '0.7';
+                setTimeout(() => {
+                    window.location.href = 'population.html';
+                }, 500);
+            });
+
+            // Проверяем, есть ли сохраненный выбор
+            const savedPlanet = localStorage.getItem('selectedPlanet');
+            if (savedPlanet) {
+                const planetElement = document.querySelector(`.planet-option[data-planet="${savedPlanet}"]`);
+                if (planetElement) {
+                    planetElement.click();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

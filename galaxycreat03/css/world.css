@@ -1,0 +1,106 @@
+/* css/world.css */
+/* Специфичные стили для страницы мира */
+
+.world-stats-panel {
+    position: fixed;
+    top: 60px;
+    left: 20px;
+    width: 300px;
+    background: rgba(5, 10, 25, 0.95);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(15, 240, 252, 0.3);
+    border-radius: 10px;
+    padding: 15px;
+    z-index: 900;
+    box-shadow: 0 0 20px rgba(15, 240, 252, 0.2);
+}
+
+.world-stats-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    color: #0ff0fc;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 0, 255, 0.3);
+    padding-bottom: 5px;
+}
+
+.legend {
+    margin-top: 15px;
+}
+
+.legend-title {
+    color: #ff00ff;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 11px;
+    color: #b0b0d0;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid #fff;
+}
+
+    .legend-color.human {
+        background: #4169e1;
+    }
+
+    .legend-color.elf {
+        background: #32cd32;
+    }
+
+    .legend-color.vampire {
+        background: #b22222;
+    }
+
+    .legend-color.fairy {
+        background: #ffd700;
+    }
+
+    .legend-color.custom {
+        background: #9400d3;
+    }
+
+    .legend-color.forest {
+        background: rgba(34, 139, 34, 0.3);
+        border-color: rgba(34, 139, 34, 0.5);
+    }
+
+    .legend-color.mountain {
+        background: rgba(139, 137, 137, 0.3);
+        border: none;
+        clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    }
+
+    .legend-color.river {
+        background: rgba(30, 144, 255, 0.4);
+        border-radius: 2px;
+        width: 20px;
+        height: 4px;
+    }
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .world-stats-panel {
+        width: calc(100% - 40px);
+        left: 20px;
+        right: 20px;
+    }
+
+    .side-panel {
+        width: calc(100% - 40px) !important;
+    }
+
+    .panel-toggle {
+        display: none;
+    }
+}

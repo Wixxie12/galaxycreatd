@@ -1,0 +1,428 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Флора и фауна - GalaxyCreat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body.fauna-page {
+            background: linear-gradient(rgba(5, 5, 16, 0.85), rgba(5, 5, 16, 0.9)), url('images/background-main.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        .fauna-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .fauna-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #0ff0fc;
+            text-shadow: 0 0 10px rgba(15, 240, 252, 0.5);
+        }
+
+        .fauna-subtitle {
+            text-align: center;
+            color: #b0b0d0;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .fauna-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .fauna-card {
+            background: rgba(10, 20, 40, 0.8);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(15, 240, 252, 0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+            .fauna-card:hover {
+                transform: translateY(-5px);
+                border-color: #ff00ff;
+                box-shadow: 0 10px 25px rgba(255, 0, 255, 0.2);
+            }
+
+        .fauna-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+
+        .fauna-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 2px solid rgba(255, 0, 255, 0.5);
+        }
+
+        .fauna-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            color: #fff;
+        }
+
+        .fauna-description {
+            color: #b0b0d0;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .percentage-container {
+            margin: 1.5rem 0;
+        }
+
+        .percentage-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: #b0b0d0;
+        }
+
+        .percentage-value {
+            color: #0ff0fc;
+            font-weight: 600;
+        }
+
+        .percentage-slider {
+            width: 100%;
+            height: 8px;
+            -webkit-appearance: none;
+            background: rgba(20, 25, 50, 0.7);
+            border-radius: 4px;
+            outline: none;
+        }
+
+            .percentage-slider::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                background: linear-gradient(45deg, #0ff0fc, #ff00ff);
+                cursor: pointer;
+                border: 2px solid #000;
+            }
+
+        .total-percentage {
+            background: rgba(20, 30, 60, 0.9);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            border: 2px solid rgba(255, 0, 255, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .total-label {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .total-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: #0ff0fc;
+        }
+
+        .warning {
+            color: #ff5555;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+        }
+
+        .nav-button {
+            padding: 1rem 2rem;
+            background: rgba(20, 25, 50, 0.7);
+            border: 2px solid rgba(15, 240, 252, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .nav-button:hover {
+                border-color: #ff00ff;
+                transform: translateY(-2px);
+            }
+
+        .next-button {
+            background: linear-gradient(45deg, #0ff0fc, #ff00ff);
+            color: #000;
+        }
+
+            .next-button:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+    </style>
+</head>
+<body class="fauna-page">
+    <header class="main-header">
+        <div class="logo-container">
+            <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 1rem;">
+                <div class="logo-circle">
+                    <img src="images/logo.jpg" alt="GalaxyCreat Logo" class="logo-img">
+                    <div class="logo-glow-effect"></div>
+                </div>
+                <span class="logo-text">GalaxyCreat</span>
+            </a>
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html" class="nav-btn">Главная</a>
+            <a href="account.html" class="nav-btn">Аккаунт</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="fauna-container">
+            <h1 class="fauna-title">ФЛОРА И ФАУНА</h1>
+            <p class="fauna-subtitle">Настройте баланс животного мира. Сумма всех процентов не должна превышать 100%.</p>
+
+            <div class="fauna-grid">
+                <!-- Хищники -->
+                <div class="fauna-card">
+                    <div class="fauna-header">
+                        <img src="images/predator.jpg" alt="Хищники" class="fauna-icon">
+                        <h3 class="fauna-name">ХИЩНИКИ</h3>
+                    </div>
+                    <p class="fauna-description">Опасные хищные существа. Высокий процент создает опасный, конкурентный мир с постоянной борьбой за выживание.</p>
+                    <div class="percentage-container">
+                        <div class="percentage-label">
+                            <span>Процент:</span>
+                            <span class="percentage-value" id="predatorValue">30%</span>
+                        </div>
+                        <input type="range"
+                               min="0"
+                               max="100"
+                               value="30"
+                               class="percentage-slider"
+                               id="predatorSlider"
+                               data-type="predator">
+                    </div>
+                </div>
+
+                <!-- Травоядные -->
+                <div class="fauna-card">
+                    <div class="fauna-header">
+                        <img src="images/herbivore.jpg" alt="Травоядные" class="fauna-icon">
+                        <h3 class="fauna-name">ТРАВОЯДНЫЕ</h3>
+                    </div>
+                    <p class="fauna-description">Мирные растительноядные существа. Высокий процент создает спокойную, стабильную экосистему с изобилием ресурсов.</p>
+                    <div class="percentage-container">
+                        <div class="percentage-label">
+                            <span>Процент:</span>
+                            <span class="percentage-value" id="herbivoreValue">40%</span>
+                        </div>
+                        <input type="range"
+                               min="0"
+                               max="100"
+                               value="40"
+                               class="percentage-slider"
+                               id="herbivoreSlider"
+                               data-type="herbivore">
+                    </div>
+                </div>
+
+                <!-- Фантастические -->
+                <div class="fauna-card">
+                    <div class="fauna-header">
+                        <img src="images/fantastic.jpg" alt="Фантастические" class="fauna-icon">
+                        <h3 class="fauna-name">ФАНТАСТИЧЕСКИЕ</h3>
+                    </div>
+                    <p class="fauna-description">Мифические существа: единороги, грифоны, драконы. Добавляют магию и чудеса в ваш мир, влияют на развитие магии.</p>
+                    <div class="percentage-container">
+                        <div class="percentage-label">
+                            <span>Процент:</span>
+                            <span class="percentage-value" id="fantasticValue">20%</span>
+                        </div>
+                        <input type="range"
+                               min="0"
+                               max="100"
+                               value="20"
+                               class="percentage-slider"
+                               id="fantasticSlider"
+                               data-type="fantastic">
+                    </div>
+                </div>
+
+                <!-- Редкие -->
+                <div class="fauna-card">
+                    <div class="fauna-header">
+                        <img src="images/rare.jpg" alt="Редкие" class="fauna-icon">
+                        <h3 class="fauna-name">РЕДКИЕ</h3>
+                    </div>
+                    <p class="fauna-description">Уникальные, почти вымершие виды. Высокий процент означает хрупкую экосистему, низкий - устойчивую и разнообразную.</p>
+                    <div class="percentage-container">
+                        <div class="percentage-label">
+                            <span>Процент:</span>
+                            <span class="percentage-value" id="rareValue">10%</span>
+                        </div>
+                        <input type="range"
+                               min="0"
+                               max="100"
+                               value="10"
+                               class="percentage-slider"
+                               id="rareSlider"
+                               data-type="rare">
+                    </div>
+                </div>
+            </div>
+
+            <div class="total-percentage">
+                <div class="total-label">Сумма процентов:</div>
+                <div class="total-value" id="totalPercentage">100%</div>
+                <div class="warning" id="percentageWarning"></div>
+            </div>
+
+            <div class="nav-buttons">
+                <a href="population.html" class="nav-button">← НАЗАД</a>
+                <button class="nav-button next-button" id="nextButton">ДАЛЕЕ →</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Объект для хранения данных о фауне
+        const faunaData = {
+            predator: { value: 30, element: 'predatorSlider' },
+            herbivore: { value: 40, element: 'herbivoreSlider' },
+            fantastic: { value: 20, element: 'fantasticSlider' },
+            rare: { value: 10, element: 'rareSlider' }
+        };
+
+        const MAX_TOTAL = 100;
+
+        function updateFaunaValue(type) {
+            const slider = document.getElementById(faunaData[type].element);
+            const valueElement = document.getElementById(`${type}Value`);
+            faunaData[type].value = parseInt(slider.value);
+
+            if (valueElement) {
+                valueElement.textContent = `${faunaData[type].value}%`;
+            }
+
+            updateTotalPercentage();
+        }
+
+        function updateTotalPercentage() {
+            let total = 0;
+
+            // Суммируем все проценты
+            Object.values(faunaData).forEach(type => {
+                total += type.value;
+            });
+
+            const totalElement = document.getElementById('totalPercentage');
+            const warningElement = document.getElementById('percentageWarning');
+            const nextButton = document.getElementById('nextButton');
+
+            totalElement.textContent = `${total}%`;
+
+            if (total > MAX_TOTAL) {
+                warningElement.textContent = `Превышена сумма в ${MAX_TOTAL}%! Уменьшите значения.`;
+                warningElement.style.color = '#ff5555';
+                nextButton.disabled = true;
+            } else if (total < MAX_TOTAL) {
+                warningElement.textContent = `Можно добавить еще ${MAX_TOTAL - total}%`;
+                warningElement.style.color = '#ffaa55';
+                nextButton.disabled = false;
+            } else {
+                warningElement.textContent = 'Баланс идеален!';
+                warningElement.style.color = '#55ff55';
+                nextButton.disabled = false;
+            }
+        }
+
+        function saveFaunaData() {
+            const faunaDataToSave = {};
+            Object.keys(faunaData).forEach(key => {
+                faunaDataToSave[key] = faunaData[key].value;
+            });
+
+            localStorage.setItem('faunaData', JSON.stringify(faunaDataToSave));
+            return true;
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            // Назначаем события слайдерам
+            Object.keys(faunaData).forEach(type => {
+                const slider = document.getElementById(faunaData[type].element);
+                slider.addEventListener('input', () => updateFaunaValue(type));
+
+                // Инициализируем значения
+                const valueElement = document.getElementById(`${type}Value`);
+                if (valueElement) {
+                    valueElement.textContent = `${faunaData[type].value}%`;
+                }
+            });
+
+            // Кнопка далее
+            document.getElementById('nextButton').addEventListener('click', function() {
+                if (saveFaunaData()) {
+                    // Анимация перехода
+                    document.body.style.opacity = '0.7';
+                    setTimeout(() => {
+                        window.location.href = 'laws.html';
+                    }, 500);
+                }
+            });
+
+            // Загружаем сохраненные данные, если есть
+            const savedData = localStorage.getItem('faunaData');
+            if (savedData) {
+                try {
+                    const data = JSON.parse(savedData);
+                    Object.keys(data).forEach(key => {
+                        if (faunaData[key]) {
+                            faunaData[key].value = data[key];
+                            const slider = document.getElementById(faunaData[key].element);
+                            if (slider) {
+                                slider.value = data[key];
+                                const valueElement = document.getElementById(`${key}Value`);
+                                if (valueElement) {
+                                    valueElement.textContent = `${data[key]}%`;
+                                }
+                            }
+                        }
+                    });
+
+                    updateTotalPercentage();
+                } catch (e) {
+                    console.error('Error loading saved data:', e);
+                }
+            }
+
+            updateTotalPercentage();
+        });
+    </script>
+</body>
+</html>

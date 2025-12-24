@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О проекте - GalaxyCreat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        .about-container {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 3rem;
+            background: rgba(5, 10, 25, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(15, 240, 252, 0.4);
+            box-shadow: 0 0 40px rgba(15, 240, 252, 0.2);
+            color: #e0e0ff;
+            line-height: 1.8;
+        }
+
+        .about-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.2rem;
+            margin-bottom: 2.5rem;
+            background: linear-gradient(45deg, #0ff0fc, #ff00ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .highlight {
+            color: #0ff0fc;
+            font-weight: 600;
+        }
+
+        .psy-text {
+            font-style: italic;
+            border-left: 3px solid #ff00ff;
+            padding-left: 1.5rem;
+            margin: 2.5rem 0;
+            color: #ffb0ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-screen" id="loadingScreen">
+        <div class="logo-loading">
+            <div class="logo-glow"></div>
+            <img src="images/logo.jpg" alt="GalaxyCreat" class="loading-logo">
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 1rem;">
+                <div class="logo-circle">
+                    <img src="images/logo.jpg" alt="GalaxyCreat Logo" class="logo-img">
+                    <div class="logo-glow-effect"></div>
+                </div>
+                <span class="logo-text">GalaxyCreat</span>
+            </a>
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html" class="nav-btn">Главная</a>
+            <a href="help.html" class="nav-btn">Помощь</a>
+            <a href="login.html" class="nav-btn auth-btn">Войти / Регистрация</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="about-container">
+            <h1 class="about-title">О ПРОЕКТЕ GALAXYCREAT</h1>
+
+            <p class="about-text">Добро пожаловать в <span class="highlight">GalaxyCreat</span> — цифровое пространство, где самые смелые фантазии обретают форму, а мечты становятся реальностью. Это не просто инструмент для создания миров; это портал в глубины вашего собственного воображения, где каждый щелчок мыши — это шаг к рождению новой вселенной.</p>
+
+            <p class="about-text">Наш проект создан для тех, кто чувствует зов далеких звезд, кто слышит шепот нереализованных идей и видит краски там, где другие видят пустоту. Здесь вы — не просто пользователь. Вы — <span class="highlight">Творец</span>, <span class="highlight">Демиург</span>, <span class="highlight">Архитектор реальности</span>.</p>
+
+            <div class="psy-text">
+                Что, если бы вы могли не просто придумать историю, а <span class="highlight">вдохнуть в нее жизнь</span>? Не просто нарисовать карту, а <span class="highlight">заселить ее мыслящими существами</span>? Не просто установить правила, а <span class="highlight">наблюдать, как они эволюционируют</span>, порождая неожиданные события, конфликты и союзы? GalaxyCreat превращает этот "что если" в "что теперь".
+            </div>
+
+            <p class="about-text">Основанный на сложной системной логике, проект имитирует причинно-следственные связи живого мира. Ваши решения о расах, законах и правительстве — это не статичные параметры, а семена, из которых произрастает уникальная, динамичная экосистема. Мир будет реагировать, адаптироваться, иногда — сопротивляться. Он будет <span class="highlight">жить своей собственной жизнью</span> под вашим чутким руководством.</p>
+
+            <p class="about-text">От выбора планеты, чья сущность определит путь развития, до тонкой настройки баланса магии и технологий, флоры и фауны, свободы и порядка — каждый аспект находится в ваших руках. <span class="highlight">GalaxyCreat</span> дает вам силу создавать, но также предлагает мудрость наблюдать и учиться у созданного.</p>
+
+            <p class="about-text">Приготовьтесь погрузиться в процесс чистого творения. Здесь нет неправильных ответов, есть только бесконечные ветвления возможностей. Начните свой путь. Создайте свою вселенную. Удивитесь тому, что она создаст в ответ.</p>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

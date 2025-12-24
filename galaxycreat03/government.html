@@ -1,0 +1,586 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Правление - GalaxyCreat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body.government-page {
+            background: linear-gradient(rgba(5, 5, 16, 0.85), rgba(5, 5, 16, 0.9)), url('https://rudalle.ru/api/image/proxy/e08e9aaa-af34-4f07-bcdf-79772b41350b');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        .government-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .government-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #0ff0fc;
+            text-shadow: 0 0 10px rgba(15, 240, 252, 0.5);
+        }
+
+        .government-subtitle {
+            text-align: center;
+            color: #b0b0d0;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .section {
+            background: rgba(10, 20, 40, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(15, 240, 252, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: #ff00ff;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid rgba(255, 0, 255, 0.3);
+            padding-bottom: 0.5rem;
+        }
+
+        .government-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .gov-option {
+            background: rgba(20, 25, 50, 0.7);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 2px solid rgba(15, 240, 252, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .gov-option:hover {
+                transform: translateY(-3px);
+                border-color: #ff00ff;
+                box-shadow: 0 5px 15px rgba(255, 0, 255, 0.2);
+            }
+
+            .gov-option.selected {
+                border-color: #0ff0fc;
+                background: rgba(15, 25, 60, 0.9);
+            }
+
+            .gov-option.disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+
+        .gov-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .gov-description {
+            color: #b0b0d0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .warning-note {
+            color: #ffaa55;
+            font-style: italic;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .regions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .region-card {
+            background: rgba(20, 25, 50, 0.7);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 2px solid rgba(255, 0, 255, 0.2);
+        }
+
+        .region-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: #0ff0fc;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+            .region-name::after {
+                content: '↓';
+                color: #ff00ff;
+                font-size: 1.2rem;
+            }
+
+        .leader-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .leader-option {
+            background: rgba(30, 35, 70, 0.7);
+            border-radius: 8px;
+            padding: 1rem;
+            border: 1px solid rgba(15, 240, 252, 0.1);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+            .leader-option:hover {
+                border-color: #ff00ff;
+                transform: translateX(5px);
+            }
+
+            .leader-option.selected {
+                border-color: #0ff0fc;
+                background: rgba(15, 240, 252, 0.1);
+            }
+
+        .leader-name {
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.3rem;
+        }
+
+        .leader-description {
+            color: #8888cc;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .selected-summary {
+            background: rgba(20, 30, 60, 0.9);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            border: 2px solid rgba(255, 0, 255, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .summary-title {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .summary-content {
+            color: #b0b0d0;
+            line-height: 1.6;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+        }
+
+        .nav-button {
+            padding: 1rem 2rem;
+            background: rgba(20, 25, 50, 0.7);
+            border: 2px solid rgba(15, 240, 252, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .nav-button:hover {
+                border-color: #ff00ff;
+                transform: translateY(-2px);
+            }
+
+        .next-button {
+            background: linear-gradient(45deg, #0ff0fc, #ff00ff);
+            color: #000;
+        }
+
+            .next-button:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+    </style>
+</head>
+<body class="government-page">
+    <header class="main-header">
+        <div class="logo-container">
+            <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 1rem;">
+                <div class="logo-circle">
+                    <img src="images/logo.jpg" alt="GalaxyCreat Logo" class="logo-img">
+                    <div class="logo-glow-effect"></div>
+                </div>
+                <span class="logo-text">GalaxyCreat</span>
+            </a>
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html" class="nav-btn">Главная</a>
+            <a href="account.html" class="nav-btn">Аккаунт</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="government-container">
+            <h1 class="government-title">ПРАВЛЕНИЕ И ЛИДЕРЫ</h1>
+            <p class="government-subtitle">Выберите форму правления и назначьте лидеров для ключевых регионов вашего мира.</p>
+
+            <!-- Тип правления -->
+            <div class="section">
+                <h2 class="section-title">ТИП ПРАВЛЕНИЯ</h2>
+                <p class="government-subtitle" style="text-align: left; margin-bottom: 1.5rem;">Как управляется ваш мир?</p>
+
+                <div class="government-options">
+                    <div class="gov-option" data-gov="monarchy">
+                        <h3 class="gov-name">МОНАРХИЯ</h3>
+                        <p class="gov-description">Абсолютная власть Короля или Королевы. Наследственная передача власти, четкая иерархия.</p>
+                    </div>
+
+                    <div class="gov-option" data-gov="council">
+                        <h3 class="gov-name">СОВЕТ СТАРЕЙШИН</h3>
+                        <p class="gov-description">Правление мудрейших представителей рас. Решения принимаются коллективно, с учетом традиций.</p>
+                    </div>
+
+                    <div class="gov-option" data-gov="republic">
+                        <h3 class="gov-name">НАРОДНАЯ РЕСПУБЛИКА</h3>
+                        <p class="gov-description">Власть принадлежит народу через выборных представителей. Высокая политическая активность.</p>
+                    </div>
+
+                    <div class="gov-option" data-gov="anarchy">
+                        <h3 class="gov-name">БЕЗ ПРАВИТЕЛЬСТВА</h3>
+                        <p class="gov-description">Полная свобода и самоорганизация. Отсутствие центральной власти, локальные договоренности.</p>
+                        <p class="warning-note">При выборе этого варианта следующий раздел будет пропущен.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Выбор лидеров (скрыт при анархии) -->
+            <div class="section" id="leadersSection">
+                <h2 class="section-title">ВЫБОР ЛИДЕРОВ РЕГИОНОВ</h2>
+                <p class="government-subtitle" style="text-align: left; margin-bottom: 1.5rem;">Кто главный в каждой части вашего мира?</p>
+
+                <div class="regions-grid">
+                    <!-- Столичный округ -->
+                    <div class="region-card">
+                        <h3 class="region-name">СТОЛИЧНЫЙ ОКРУГ</h3>
+                        <p style="color: #b0b0d0; margin-bottom: 1rem; font-size: 0.9rem;">Главный политический и культурный центр</p>
+
+                        <div class="leader-options">
+                            <div class="leader-option" data-region="capital" data-leader="just">
+                                <div class="leader-name">Справедливый лидер</div>
+                                <div class="leader-description">Порядок и забота о людях, стабильное развитие</div>
+                            </div>
+
+                            <div class="leader-option" data-region="capital" data-leader="reformer">
+                                <div class="leader-name">Реформатор</div>
+                                <div class="leader-description">Любит нововведения и изменения, иногда рискованные</div>
+                            </div>
+
+                            <div class="leader-option" data-region="capital" data-leader="corrupt">
+                                <div class="leader-name">Коррупционер</div>
+                                <div class="leader-description">Думает только о своей выгоде, народ бедствует</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Приграничные земли -->
+                    <div class="region-card">
+                        <h3 class="region-name">ПРИГРАНИЧНЫЕ ЗЕМЛИ</h3>
+                        <p style="color: #b0b0d0; margin-bottom: 1rem; font-size: 0.9rem;">Окраины государства, военные рубежи</p>
+
+                        <div class="leader-options">
+                            <div class="leader-option" data-region="border" data-leader="conqueror">
+                                <div class="leader-name">Жестокий завоеватель</div>
+                                <div class="leader-description">Сила и агрессия, постоянные экспансии</div>
+                            </div>
+
+                            <div class="leader-option" data-region="border" data-leader="commander">
+                                <div class="leader-name">Опытный полководец</div>
+                                <div class="leader-description">Справедливая военная власть, защита границ</div>
+                            </div>
+
+                            <div class="leader-option" data-region="border" data-leader="hero">
+                                <div class="leader-name">Народный герой</div>
+                                <div class="leader-description">Любим народом, защищает интересы простых людей</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Торговый союз -->
+                    <div class="region-card">
+                        <h3 class="region-name">ТОРГОВЫЙ СОЮЗ</h3>
+                        <p style="color: #b0b0d0; margin-bottom: 1rem; font-size: 0.9rem;">Экономический и торговый центр</p>
+
+                        <div class="leader-options">
+                            <div class="leader-option" data-region="trade" data-leader="greedy">
+                                <div class="leader-name">Жадный богач</div>
+                                <div class="leader-description">Народ бедствует, деньги концентрируются у верхушки</div>
+                            </div>
+
+                            <div class="leader-option" data-region="trade" data-leader="patron">
+                                <div class="leader-name">Справедливый покровитель</div>
+                                <div class="leader-description">Заботится о развитии и благосостоянии всех</div>
+                            </div>
+
+                            <div class="leader-option" data-region="trade" data-leader="dealer">
+                                <div class="leader-name">Хитрый делец</div>
+                                <div class="leader-description">Махинации и обман, но экономический рост</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Магический анклав -->
+                    <div class="region-card">
+                        <h3 class="region-name">МАГИЧЕСКИЙ АНКЛАВ</h3>
+                        <p style="color: #b0b0d0; margin-bottom: 1rem; font-size: 0.9rem;">Центр магии, знаний и исследований</p>
+
+                        <div class="leader-options">
+                            <div class="leader-option" data-region="magic" data-leader="wizard">
+                                <div class="leader-name">Мудрый волшебник</div>
+                                <div class="leader-description">Сила + мудрость, баланс между магией и природой</div>
+                            </div>
+
+                            <div class="leader-option" data-region="magic" data-leader="scientist">
+                                <div class="leader-name">Безумный ученый</div>
+                                <div class="leader-description">Опасные эксперименты, непредсказуемые открытия</div>
+                            </div>
+
+                            <div class="leader-option" data-region="magic" data-leader="genius">
+                                <div class="leader-name">Юный гений</div>
+                                <div class="leader-description">Талантлив и перспективен, но неопытен</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Сельские угодья -->
+                    <div class="region-card">
+                        <h3 class="region-name">СЕЛЬСКИЕ УГОДЬЯ</h3>
+                        <p style="color: #b0b0d0; margin-bottom: 1rem; font-size: 0.9rem;">Деревни, фермы и сельские поселения</p>
+
+                        <div class="leader-options">
+                            <div class="leader-option" data-region="rural" data-leader="elder">
+                                <div class="leader-name">Заботливый староста</div>
+                                <div class="leader-description">Искренне помогает людям, развивает инфраструктуру</div>
+                            </div>
+
+                            <div class="leader-option" data-region="rural" data-leader="landlord">
+                                <div class="leader-name">Жестокий помещик</div>
+                                <div class="leader-description">Угнетение и рабство, но высокая производительность</div>
+                            </div>
+
+                            <div class="leader-option" data-region="rural" data-leader="official">
+                                <div class="leader-name">Равнодушный чиновник</div>
+                                <div class="leader-description">Ничего не делает, всё пущено на самотек</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="selected-summary">
+                <div class="summary-title">ВЫБРАННАЯ КОНФИГУРАЦИЯ:</div>
+                <div class="summary-content" id="configurationSummary">
+                    Тип правления: не выбран<br>
+                    Лидеры: не назначены
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <a href="laws.html" class="nav-button">← НАЗАД</a>
+                <button class="nav-button next-button" id="nextButton" disabled>ЗАВЕРШИТЬ СОЗДАНИЕ →</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Данные конфигурации
+        const governmentData = {
+            type: null,
+            leaders: {
+                capital: null,
+                border: null,
+                trade: null,
+                magic: null,
+                rural: null
+            }
+        };
+
+        function updateSummary() {
+            const summary = document.getElementById('configurationSummary');
+            const nextButton = document.getElementById('nextButton');
+
+            let summaryText = '';
+
+            if (!governmentData.type) {
+                summaryText = 'Тип правления: не выбран<br>';
+                nextButton.disabled = true;
+            } else {
+                const typeNames = {
+                    monarchy: 'Монархия',
+                    council: 'Совет Старейшин',
+                    republic: 'Народная Республика',
+                    anarchy: 'Без правительства'
+                };
+
+                summaryText = `Тип правления: ${typeNames[governmentData.type]}<br>`;
+
+                // Если не анархия, проверяем лидеров
+                if (governmentData.type !== 'anarchy') {
+                    const leadersSelected = Object.values(governmentData.leaders).filter(l => l !== null).length;
+                    const totalLeaders = Object.keys(governmentData.leaders).length;
+
+                    summaryText += `Лидеры назначены: ${leadersSelected} из ${totalLeaders}`;
+
+                    nextButton.disabled = leadersSelected !== totalLeaders;
+                } else {
+                    summaryText += 'Лидеры: не требуются (анархия)';
+                    nextButton.disabled = false;
+                }
+            }
+
+            summary.innerHTML = summaryText;
+        }
+
+        function saveGovernmentData() {
+            const worldData = JSON.parse(localStorage.getItem('worldData') || '{}');
+            worldData.government = governmentData;
+            localStorage.setItem('worldData', JSON.stringify(worldData));
+            localStorage.setItem('governmentData', JSON.stringify(governmentData));
+            return true;
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            // Обработка выбора типа правления
+            document.querySelectorAll('.gov-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    if (this.classList.contains('disabled')) return;
+
+                    // Снимаем выделение со всех
+                    document.querySelectorAll('.gov-option').forEach(o => {
+                        o.classList.remove('selected');
+                    });
+
+                    // Выделяем выбранный
+                    this.classList.add('selected');
+                    governmentData.type = this.getAttribute('data-gov');
+
+                    // Если выбран "Без правительства", скрываем раздел с лидерами
+                    if (governmentData.type === 'anarchy') {
+                        document.getElementById('leadersSection').style.display = 'none';
+                        // Сбрасываем выбор лидеров
+                        Object.keys(governmentData.leaders).forEach(key => {
+                            governmentData.leaders[key] = null;
+                        });
+                        document.querySelectorAll('.leader-option.selected').forEach(el => {
+                            el.classList.remove('selected');
+                        });
+                    } else {
+                        document.getElementById('leadersSection').style.display = 'block';
+                    }
+
+                    updateSummary();
+                });
+            });
+
+            // Обработка выбора лидеров
+            document.querySelectorAll('.leader-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Если анархия - не позволяем выбирать лидеров
+                    if (governmentData.type === 'anarchy') return;
+
+                    const region = this.getAttribute('data-region');
+                    const leader = this.getAttribute('data-leader');
+
+                    // Снимаем выделение с других лидеров этого региона
+                    document.querySelectorAll(`.leader-option[data-region="${region}"]`).forEach(o => {
+                        o.classList.remove('selected');
+                    });
+
+                    // Выделяем выбранного
+                    this.classList.add('selected');
+                    governmentData.leaders[region] = leader;
+
+                    updateSummary();
+                });
+            });
+
+            // Кнопка завершения
+            document.getElementById('nextButton').addEventListener('click', function() {
+                if (this.disabled) return;
+
+                if (saveGovernmentData()) {
+                    // Анимация перехода
+                    document.body.style.opacity = '0.7';
+                    setTimeout(() => {
+                        window.location.href = 'world.html';
+                    }, 500);
+                }
+            });
+
+            // Загружаем сохраненные данные, если есть
+            const savedData = localStorage.getItem('governmentData');
+            if (savedData) {
+                try {
+                    const data = JSON.parse(savedData);
+                    governmentData.type = data.type;
+                    governmentData.leaders = data.leaders || governmentData.leaders;
+
+                    // Восстанавливаем выбор типа правления
+                    if (governmentData.type) {
+                        const option = document.querySelector(`.gov-option[data-gov="${governmentData.type}"]`);
+                        if (option) {
+                            option.classList.add('selected');
+
+                            if (governmentData.type === 'anarchy') {
+                                document.getElementById('leadersSection').style.display = 'none';
+                            }
+                        }
+                    }
+
+                    // Восстанавливаем выбор лидеров
+                    Object.entries(governmentData.leaders).forEach(([region, leader]) => {
+                        if (leader) {
+                            const option = document.querySelector(`.leader-option[data-region="${region}"][data-leader="${leader}"]`);
+                            if (option) {
+                                option.classList.add('selected');
+                            }
+                        }
+                    });
+
+                    updateSummary();
+                } catch (e) {
+                    console.error('Error loading saved data:', e);
+                }
+            }
+
+            updateSummary();
+        });
+    </script>
+</body>
+</html>

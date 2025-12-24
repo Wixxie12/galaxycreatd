@@ -1,0 +1,215 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Помощь - GalaxyCreat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        .help-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .help-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            color: #0ff0fc;
+            text-shadow: 0 0 15px rgba(15, 240, 252, 0.7);
+        }
+
+        .tutorial-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            min-height: 300px;
+            background: rgba(10, 20, 40, 0.7);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 0, 255, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .step:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(255, 0, 255, 0.2);
+            }
+
+            .step:nth-child(odd) {
+                flex-direction: row;
+            }
+
+            .step:nth-child(even) {
+                flex-direction: row-reverse;
+            }
+
+        .step-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: rgba(255, 0, 255, 0.3);
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .step-content {
+            flex: 1;
+            padding: 0 2rem;
+        }
+
+        .step-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: #0ff0fc;
+            margin-bottom: 1rem;
+        }
+
+        .step-description {
+            color: #b0b0d0;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        .step-image {
+            width: 250px;
+            height: 180px;
+            background: rgba(20, 30, 60, 0.9);
+            border-radius: 10px;
+            border: 2px solid #0ff0fc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8888cc;
+            font-style: italic;
+        }
+        /* Адаптивность */
+        @media (max-width: 900px) {
+            .step, .step:nth-child(odd), .step:nth-child(even) {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .step-number {
+                min-width: auto;
+                margin-bottom: 1rem;
+            }
+
+            .step-content {
+                padding: 1rem 0;
+            }
+
+            .step-image {
+                margin-top: 1.5rem;
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-screen" id="loadingScreen">
+        <div class="logo-loading">
+            <div class="logo-glow"></div>
+            <img src="images/logo.jpg" alt="GalaxyCreat" class="loading-logo">
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 1rem;">
+                <div class="logo-circle">
+                    <img src="images/logo.jpg" alt="GalaxyCreat Logo" class="logo-img">
+                    <div class="logo-glow-effect"></div>
+                </div>
+                <span class="logo-text">GalaxyCreat</span>
+            </a>
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html" class="nav-btn">Главная</a>
+            <a href="about.html" class="nav-btn">О проекте</a>
+            <a href="login.html" class="nav-btn auth-btn">Войти / Регистрация</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="help-container">
+            <h1 class="help-title">ПОШАГОВОЕ РУКОВОДСТВО</h1>
+
+            <div class="tutorial-steps">
+                <!-- Шаг 1 -->
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h2 class="step-title">Настройка населения</h2>
+                        <p class="step-description">
+                            Это фундамент вашего мира. На странице "Население" вы задаете численность основных рас: Людей, Эльфов, Вампиров и Фей, используя ползунки (от 0 до 500 000, минимум 100 000 в сумме). Для каждой расы предусмотрена иконка. Вы также можете создать уникальные расы, нажав "+ Добавить новую расу". Система проанализирует название и логически интегрирует ее в экосистему мира. Общая численность всех рас не должна превышать 1 000 000 существ.
+                        </p>
+                    </div>
+                    <div class="step-image">[Скриншот: Панель настроек населения]</div>
+                </div>
+
+                <!-- Шаг 2 -->
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h2 class="step-title">Баланс Флоры и Фауны</h2>
+                        <p class="step-description">
+                            На этом этапе вы определяете биологический облик планеты. С помощью ползунков задайте процентное соотношение различных типов существ: Хищники (опасный мир), Травоядные (мирный мир), Фантастические существа и Редкая фауна (безжизненный мир). Система автоматически проверяет, чтобы суммарный процент не превышал 100%, предотвращая противоречия. Каждой категории соответствует своя иконка для наглядности.
+                        </p>
+                    </div>
+                    <div class="step-image">[Скриншот: Панель флоры и фауны]</div>
+                </div>
+
+                <!-- Шаг 3 -->
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h2 class="step-title">Установка законов</h2>
+                        <p class="step-description">
+                            Законы формируют социальную и магическую структуру общества. Вы можете выбрать один или несколько законов из списка, но будьте внимательны: система выделит несовместимые варианты (например, "Магия безгранична" и "Магия под запретом"). Выбор "Городского Головы" делает другие законы недоступными. Каждый закон имеет краткое описание последствий его принятия.
+                        </p>
+                    </div>
+                    <div class="step-image">[Скриншот: Выбор законов]</div>
+                </div>
+
+                <!-- Шаг 4 -->
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h2 class="step-title">Тип правления и лидеры</h2>
+                        <p class="step-description">
+                            Выберите форму правления для всего мира: Монархия, Совет, Республика или Анархия. Затем назначьте лидеров для ключевых регионов (Столица, Границы, Торговый союз и т.д.), выбирая из предложенных типов личности (Справедливый, Коррупционер, Реформатор и др.). Эти выборы напрямую влияют на статистику мира (коррупция, довольство, экономика).
+                        </p>
+                    </div>
+                    <div class="step-image">[Скриншот: Выбор лидеров]</div>
+                </div>
+
+                <!-- Шаг 5 -->
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h2 class="step-title">Наблюдение и взаимодействие с миром</h2>
+                        <p class="step-description">
+                            После создания мир начинает жить по заданным правилам. На главной карте в режиме реального времени отображается статистика и "Происходящие события". Каждые 5 секунд список событий обновляется, отражая последствия ваших решений. Периодически система будет предлагать вам сделать сложный выбор (Через колокольчик), который повлияет на дальнейшее развитие истории. Если выбор не сделан за 10 секунд, система примет решение автоматически.
+                        </p>
+                    </div>
+                    <div class="step-image">[Скриншот: Карта мира с событиями]</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

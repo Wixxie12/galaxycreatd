@@ -1,0 +1,894 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аккаунт - GalaxyCreat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body.account-page {
+            background: linear-gradient(rgba(5, 5, 16, 0.85), rgba(5, 5, 16, 0.9)), url('https://rudalle.ru/api/image/proxy/fb6f8994-99b6-4551-ab9f-d1a49f846713');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        .account-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .account-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #0ff0fc;
+            text-shadow: 0 0 10px rgba(15, 240, 252, 0.5);
+        }
+
+        .account-subtitle {
+            text-align: center;
+            color: #b0b0d0;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .account-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            min-height: 600px;
+        }
+
+        @media (max-width: 768px) {
+            .account-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .account-sidebar {
+            background: rgba(10, 20, 40, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(15, 240, 252, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(15, 240, 252, 0.1);
+        }
+
+        .user-info {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 0, 255, 0.3);
+        }
+
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid #ff00ff;
+            margin: 0 auto 1rem;
+            background: rgba(20, 25, 50, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #0ff0fc;
+            font-weight: bold;
+        }
+
+        .user-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-email {
+            color: #8888cc;
+            font-size: 0.9rem;
+        }
+
+        .account-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .menu-item {
+            padding: 0.9rem 1.2rem;
+            background: rgba(20, 25, 50, 0.5);
+            border-radius: 8px;
+            color: #b0b0d0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+            .menu-item:hover {
+                border-color: #ff00ff;
+                color: #fff;
+                background: rgba(20, 25, 50, 0.7);
+                transform: translateX(5px);
+            }
+
+            .menu-item.active {
+                border-color: #0ff0fc;
+                background: rgba(15, 240, 252, 0.1);
+                color: #fff;
+            }
+
+        .account-content {
+            background: rgba(10, 20, 40, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(15, 240, 252, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(15, 240, 252, 0.1);
+            min-height: 600px;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+            .content-section.active {
+                display: block;
+                animation: fadeInUp 0.3s ease;
+            }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            color: #ff00ff;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(255, 0, 255, 0.3);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .project-card {
+            background: rgba(20, 25, 50, 0.7);
+            border-radius: 10px;
+            padding: 1.2rem;
+            border: 1px solid rgba(15, 240, 252, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+            .project-card:hover {
+                transform: translateY(-5px);
+                border-color: #ff00ff;
+                box-shadow: 0 10px 20px rgba(255, 0, 255, 0.2);
+            }
+
+        .project-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-planet {
+            color: #0ff0fc;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-stats {
+            display: flex;
+            justify-content: space-between;
+            color: #b0b0d0;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+        }
+
+        .project-btn {
+            flex: 1;
+            padding: 0.4rem 0.8rem;
+            background: rgba(255, 0, 255, 0.2);
+            border: 1px solid #ff00ff;
+            border-radius: 5px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: none;
+        }
+
+            .project-btn:hover {
+                background: rgba(255, 0, 255, 0.4);
+                transform: translateY(-2px);
+            }
+
+            .project-btn.delete {
+                background: rgba(255, 85, 85, 0.2);
+                border-color: #ff5555;
+            }
+
+                .project-btn.delete:hover {
+                    background: rgba(255, 85, 85, 0.4);
+                }
+
+        .create-new-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15, 240, 252, 0.1);
+            border: 2px dashed #0ff0fc;
+            color: #0ff0fc;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-height: 150px;
+            border: 2px dashed #0ff0fc;
+        }
+
+            .create-new-btn:hover {
+                background: rgba(15, 240, 252, 0.2);
+                border-style: solid;
+                border-color: #ff00ff;
+            }
+
+        .plus-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .settings-form {
+            max-width: 500px;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: #b0b0d0;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            background: rgba(20, 25, 50, 0.7);
+            border: 1px solid rgba(15, 240, 252, 0.2);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+            .form-input:focus {
+                outline: none;
+                border-color: #0ff0fc;
+                box-shadow: 0 0 8px rgba(15, 240, 252, 0.5);
+            }
+
+        .danger-zone {
+            margin-top: 2rem;
+            padding: 1.2rem;
+            background: rgba(255, 85, 85, 0.1);
+            border: 1px solid #ff5555;
+            border-radius: 8px;
+        }
+
+        .danger-title {
+            color: #ff5555;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .danger-btn {
+            padding: 0.6rem 1.2rem;
+            background: rgba(255, 85, 85, 0.3);
+            border: 1px solid #ff5555;
+            border-radius: 6px;
+            color: #ffaaaa;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            border: none;
+        }
+
+            .danger-btn:hover {
+                background: rgba(255, 85, 85, 0.5);
+                color: #fff;
+            }
+
+        .confirm-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(5, 10, 25, 0.98);
+            backdrop-filter: blur(15px);
+            border: 2px solid #ff5555;
+            border-radius: 10px;
+            padding: 1.5rem;
+            width: 90%;
+            max-width: 400px;
+            z-index: 2000;
+            display: none;
+            box-shadow: 0 0 30px rgba(255, 85, 85, 0.5);
+        }
+
+            .confirm-modal.active {
+                display: block;
+                animation: fadeInUp 0.3s ease;
+            }
+
+        .confirm-title {
+            color: #ff5555;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            text-align: center;
+        }
+
+        .confirm-text {
+            color: #fff;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+
+        .confirm-buttons {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+
+        .confirm-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            border: none;
+        }
+
+            .confirm-btn.cancel {
+                background: rgba(20, 25, 50, 0.7);
+                border: 1px solid #0ff0fc;
+                color: #0ff0fc;
+            }
+
+            .confirm-btn.confirm {
+                background: #ff5555;
+                border: 1px solid #ff5555;
+                color: #fff;
+            }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1999;
+            display: none;
+        }
+
+            .modal-overlay.active {
+                display: block;
+            }
+
+        .save-btn {
+            padding: 0.8rem 2rem;
+            background: linear-gradient(45deg, #0ff0fc, #ff00ff);
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+            .save-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(255, 0, 255, 0.4);
+            }
+    </style>
+</head>
+<body class="account-page">
+    <!-- Модальное окно подтверждения -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="confirm-modal" id="confirmModal">
+        <h2 class="confirm-title" id="confirmTitle">ПОДТВЕРЖДЕНИЕ</h2>
+        <p class="confirm-text" id="confirmText"></p>
+        <div class="confirm-buttons">
+            <button class="confirm-btn cancel" id="cancelBtn">ОТМЕНА</button>
+            <button class="confirm-btn confirm" id="confirmBtn">ПОДТВЕРДИТЬ</button>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 1rem;">
+                <div class="logo-circle" style="width: 40px; height: 40px;">
+                    <img src="images/logo.jpg" alt="GalaxyCreat Logo" class="logo-img" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="logo-glow-effect"></div>
+                </div>
+                <span class="logo-text" style="font-size: 1.4rem;">GalaxyCreat</span>
+            </a>
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html" class="nav-btn">Главная</a>
+            <a href="world.html" class="nav-btn">Мой мир</a>
+            <a href="#" class="nav-btn" id="logoutBtn">Выйти</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="account-container">
+            <h1 class="account-title">ЛИЧНЫЙ КАБИНЕТ</h1>
+            <p class="account-subtitle">Управление вашими вселенными и настройками аккаунта</p>
+
+            <div class="account-grid">
+                <!-- Левая панель - меню -->
+                <div class="account-sidebar">
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">
+                            <!-- Инициалы пользователя -->
+                        </div>
+                        <h2 class="user-name" id="userName"></h2>
+                        <p class="user-email" id="userEmail"></p>
+                    </div>
+
+                    <div class="account-menu">
+                        <div class="menu-item active" data-section="projects">
+                            <span>🪐</span> Мои проекты
+                        </div>
+                        <div class="menu-item" data-section="settings">
+                            <span>⚙️</span> Настройки
+                        </div>
+                        <div class="menu-item" data-section="danger">
+                            <span>⚠️</span> Опасная зона
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая панель - контент -->
+                <div class="account-content">
+                    <!-- Раздел "Мои проекты" -->
+                    <div class="content-section active" id="projectsSection">
+                        <h2 class="section-title">МОИ ВСЕЛЕННЫЕ</h2>
+                        <p style="color: #b0b0d0; margin-bottom: 1.5rem; font-size: 0.9rem;">
+                            Здесь отображаются все созданные вами миры. Вы можете продолжить работу над существующим проектом или создать новую вселенную.
+                        </p>
+
+                        <div class="projects-grid" id="projectsGrid">
+                            <!-- Проекты добавляются динамически -->
+                        </div>
+                    </div>
+
+                    <!-- Раздел "Настройки аккаунта" -->
+                    <div class="content-section" id="settingsSection">
+                        <h2 class="section-title">НАСТРОЙКИ АККАУНТА</h2>
+                        <p style="color: #b0b0d0; margin-bottom: 2rem; font-size: 0.9rem;">
+                            Измените данные вашего аккаунта. Для сохранения изменений введите текущий пароль.
+                        </p>
+
+                        <form class="settings-form" id="settingsForm">
+                            <div class="form-group">
+                                <label class="form-label">Имя пользователя</label>
+                                <input type="text" class="form-input" id="usernameInput" readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Электронная почта</label>
+                                <input type="email" class="form-input" id="emailInput">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Новый пароль</label>
+                                <input type="password" class="form-input" id="newPasswordInput" placeholder="Оставьте пустым, если не хотите менять">
+                                <small style="color: #8888cc; font-size: 0.8rem;">Не менее 7 символов</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Текущий пароль (для подтверждения)</label>
+                                <input type="password" class="form-input" id="currentPasswordInput" required>
+                            </div>
+
+                            <button type="submit" class="save-btn">
+                                СОХРАНИТЬ ИЗМЕНЕНИЯ
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Раздел "Опасная зона" -->
+                    <div class="content-section" id="dangerSection">
+                        <h2 class="section-title">ОПАСНАЯ ЗОНА</h2>
+                        <p style="color: #b0b0d0; margin-bottom: 2rem; font-size: 0.9rem;">
+                            Действия в этом разделе необратимы. Будьте осторожны.
+                        </p>
+
+                        <div class="danger-zone">
+                            <h3 class="danger-title">ОЧИСТКА СОЗДАННЫХ ПРОЕКТОВ</h3>
+                            <p style="color: #ffaaaa; margin-bottom: 1rem; font-size: 0.85rem;">
+                                Удалить все созданные вами вселенные. Это действие нельзя отменить.
+                            </p>
+                            <button class="danger-btn" id="clearProjectsBtn">ОЧИСТИТЬ ПРОЕКТЫ</button>
+                        </div>
+
+                        <div class="danger-zone" style="margin-top: 1.5rem;">
+                            <h3 class="danger-title">УДАЛЕНИЕ АККАУНТА</h3>
+                            <p style="color: #ffaaaa; margin-bottom: 1rem; font-size: 0.85rem;">
+                                Полное удаление вашего аккаунта и всех связанных данных. Это действие нельзя отменить.
+                            </p>
+                            <button class="danger-btn" id="deleteAccountBtn">УДАЛИТЬ АККАУНТ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Данные пользователя
+        let userData = {};
+        let userProjects = [];
+
+        // Функции для работы с аккаунтом
+        function loadUserData() {
+            // Проверяем авторизацию
+            if (localStorage.getItem('isLoggedIn') !== 'true') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Загружаем данные пользователя из localStorage
+            const username = localStorage.getItem('username') || 'Пользователь';
+            const email = localStorage.getItem('email') || 'user@example.com';
+
+            userData = {
+                username: username,
+                email: email,
+                registered: localStorage.getItem('registered') || new Date().toLocaleDateString()
+            };
+
+            // Обновляем интерфейс
+            document.getElementById('userName').textContent = userData.username;
+            document.getElementById('userEmail').textContent = userData.email;
+
+            // Создаем аватар с инициалами
+            const initials = (userData.username || '')
+                .split(' ')
+                .map(n => n[0])
+                .join('')
+                .toUpperCase()
+                .substring(0, 2) || 'U';
+
+            document.getElementById('userAvatar').textContent = initials;
+
+            // Заполняем поля формы
+            document.getElementById('usernameInput').value = userData.username;
+            document.getElementById('emailInput').value = userData.email;
+        }
+
+        function loadUserProjects() {
+            // Загружаем проекты из localStorage
+            const savedProjects = localStorage.getItem('userProjects');
+            userProjects = savedProjects ? JSON.parse(savedProjects) : [];
+
+            // Если нет проектов, но есть текущая вселенная - создаем из нее проект
+            if (userProjects.length === 0) {
+                const universeName = localStorage.getItem('universeName');
+                if (universeName) {
+                    const newProject = {
+                        id: 'project_' + Date.now(),
+                        name: universeName,
+                        planet: localStorage.getItem('selectedPlanet') || 'viridia',
+                        created: new Date().toLocaleDateString(),
+                        population: JSON.parse(localStorage.getItem('populationData') || '{}'),
+                        fauna: JSON.parse(localStorage.getItem('faunaData') || '{}'),
+                        laws: JSON.parse(localStorage.getItem('selectedLaws') || '[]'),
+                        government: JSON.parse(localStorage.getItem('governmentData') || '{}'),
+                        world: JSON.parse(localStorage.getItem('worldData') || '{}')
+                    };
+
+                    userProjects.push(newProject);
+                    localStorage.setItem('userProjects', JSON.stringify(userProjects));
+                }
+            }
+
+            renderProjects();
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById('projectsGrid');
+
+            // Очищаем сетку
+            grid.innerHTML = '';
+
+            // Добавляем проекты
+            userProjects.forEach((project) => {
+                const planetNames = {
+                    viridia: 'Виридия',
+                    drascora: 'Драскора'
+                };
+
+                // Рассчитываем население
+                let totalPopulation = 0;
+                if (project.population && project.population.races) {
+                    Object.values(project.population.races).forEach(race => {
+                        totalPopulation += race.value || 0;
+                    });
+                }
+
+                const projectElement = document.createElement('div');
+                projectElement.className = 'project-card';
+                projectElement.innerHTML = `
+                        <h3 class="project-name">${project.name}</h3>
+                        <div class="project-planet">
+                            <span>🌍</span>
+                            ${planetNames[project.planet] || 'Неизвестная планета'}
+                        </div>
+                        <div class="project-stats">
+                            <span>Население: ${totalPopulation.toLocaleString()}</span>
+                            <span>${project.created}</span>
+                        </div>
+                        <div class="project-actions">
+                            <button class="project-btn open-btn" data-id="${project.id}">Открыть</button>
+                            <button class="project-btn delete delete-btn" data-id="${project.id}">Удалить</button>
+                        </div>
+                    `;
+
+                grid.appendChild(projectElement);
+            });
+
+            // Добавляем кнопку создания нового проекта
+            const createBtn = document.createElement('div');
+            createBtn.className = 'project-card create-new-btn';
+            createBtn.id = 'createNewProject';
+            createBtn.innerHTML = `
+                    <div class="plus-icon">+</div>
+                    <div>Создать новую вселенную</div>
+                `;
+            grid.appendChild(createBtn);
+
+            // Если нет проектов, показываем сообщение
+            if (userProjects.length === 0) {
+                grid.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+                            <div class="plus-icon" style="font-size: 3rem; opacity: 0.5;">🪐</div>
+                            <h3 style="color: #fff; margin-bottom: 1rem;">У вас пока нет проектов</h3>
+                            <p style="color: #8888cc;">Создайте свою первую вселенную!</p>
+                        </div>
+                    `;
+                grid.appendChild(createBtn);
+            }
+
+            // Назначаем обработчики событий после отрисовки
+            setTimeout(() => {
+                // Обработчики для кнопок проектов
+                document.querySelectorAll('.open-btn').forEach(btn => {
+                    btn.onclick = function () {
+                        const projectId = this.getAttribute('data-id');
+                        openProject(projectId);
+                    };
+                });
+
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.onclick = function () {
+                        const projectId = this.getAttribute('data-id');
+                        showConfirmModal(
+                            'Удаление проекта',
+                            'Вы уверены, что хотите удалить этот проект? Это действие нельзя отменить.',
+                            () => deleteProject(projectId)
+                        );
+                    };
+                });
+
+                // Обработчик для кнопки создания
+                document.getElementById('createNewProject').onclick = createNewProject;
+            }, 100);
+        }
+
+        function openProject(projectId) {
+            const project = userProjects.find(p => p.id === projectId);
+            if (!project) return;
+
+            // Сохраняем данные проекта в localStorage для загрузки в мире
+            localStorage.setItem('universeName', project.name);
+            localStorage.setItem('selectedPlanet', project.planet);
+            if (project.population) localStorage.setItem('populationData', JSON.stringify(project.population));
+            if (project.fauna) localStorage.setItem('faunaData', JSON.stringify(project.fauna));
+            if (project.laws) localStorage.setItem('selectedLaws', JSON.stringify(project.laws));
+            if (project.government) localStorage.setItem('governmentData', JSON.stringify(project.government));
+            if (project.world) localStorage.setItem('worldData', JSON.stringify(project.world));
+
+            // Переходим на страницу мира
+            window.location.href = 'world.html';
+        }
+
+        function deleteProject(projectId) {
+            userProjects = userProjects.filter(p => p.id !== projectId);
+            localStorage.setItem('userProjects', JSON.stringify(userProjects));
+            renderProjects();
+            closeModal();
+        }
+
+        function createNewProject() {
+            // Очищаем данные текущей сессии
+            localStorage.removeItem('universeName');
+            localStorage.removeItem('selectedPlanet');
+            localStorage.removeItem('populationData');
+            localStorage.removeItem('faunaData');
+            localStorage.removeItem('selectedLaws');
+            localStorage.removeItem('governmentData');
+            localStorage.removeItem('worldData');
+
+            // Переходим к созданию новой вселенной
+            window.location.href = 'universe-name.html';
+        }
+
+        function showConfirmModal(title, text, confirmCallback) {
+            document.getElementById('confirmTitle').textContent = title;
+            document.getElementById('confirmText').textContent = text;
+            document.getElementById('modalOverlay').classList.add('active');
+            document.getElementById('confirmModal').classList.add('active');
+
+            // Устанавливаем обработчики
+            document.getElementById('confirmBtn').onclick = function () {
+                confirmCallback();
+            };
+
+            document.getElementById('cancelBtn').onclick = closeModal;
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.getElementById('confirmModal').classList.remove('active');
+        }
+
+        function clearAllProjects() {
+            userProjects = [];
+            localStorage.removeItem('userProjects');
+            localStorage.removeItem('universeName');
+            localStorage.removeItem('selectedPlanet');
+            localStorage.removeItem('populationData');
+            localStorage.removeItem('faunaData');
+            localStorage.removeItem('selectedLaws');
+            localStorage.removeItem('governmentData');
+            localStorage.removeItem('worldData');
+
+            renderProjects();
+            closeModal();
+            alert('Все проекты успешно удалены!');
+        }
+
+        function deleteAccount() {
+            // Полностью очищаем localStorage
+            localStorage.clear();
+
+            // Переходим на главную страницу
+            window.location.href = 'index.html';
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function () {
+            loadUserData();
+            loadUserProjects();
+
+            // Навигация по меню
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.onclick = function () {
+                    // Убираем активный класс у всех
+                    document.querySelectorAll('.menu-item').forEach(i => {
+                        i.classList.remove('active');
+                    });
+
+                    // Добавляем активный класс выбранному
+                    this.classList.add('active');
+
+                    // Показываем соответствующий раздел
+                    const sectionId = this.getAttribute('data-section') + 'Section';
+                    document.querySelectorAll('.content-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    document.getElementById(sectionId).classList.add('active');
+                };
+            });
+
+            // Форма настроек
+            document.getElementById('settingsForm').onsubmit = function (e) {
+                e.preventDefault();
+
+                const newEmail = document.getElementById('emailInput').value;
+                const newPassword = document.getElementById('newPasswordInput').value;
+                const currentPassword = document.getElementById('currentPasswordInput').value;
+
+                // Простая валидация
+                if (!currentPassword) {
+                    alert('Введите текущий пароль для подтверждения');
+                    return;
+                }
+
+                // Обновляем данные
+                userData.email = newEmail;
+                localStorage.setItem('email', newEmail);
+
+                if (newPassword && newPassword.length >= 7) {
+                    localStorage.setItem('password', newPassword);
+                }
+
+                loadUserData();
+                alert('Настройки сохранены успешно!');
+                document.getElementById('currentPasswordInput').value = '';
+                document.getElementById('newPasswordInput').value = '';
+            };
+
+            // Опасные кнопки
+            document.getElementById('clearProjectsBtn').onclick = function () {
+                showConfirmModal(
+                    'Очистка всех проектов',
+                    'Вы уверены, что хотите удалить ВСЕ созданные проекты? Это действие нельзя отменить.',
+                    clearAllProjects
+                );
+            };
+
+            document.getElementById('deleteAccountBtn').onclick = function () {
+                showConfirmModal(
+                    'Удаление аккаунта',
+                    'ВНИМАНИЕ! Это полностью удалит ваш аккаунт и все связанные данные. Это действие НЕОБРАТИМО.',
+                    deleteAccount
+                );
+            };
+
+            // Кнопка выхода
+            document.getElementById('logoutBtn').onclick = function (e) {
+                e.preventDefault();
+                showConfirmModal(
+                    'Выход из аккаунта',
+                    'Вы уверены, что хотите выйти из аккаунта?',
+                    function () {
+                        localStorage.removeItem('isLoggedIn');
+                        window.location.href = 'login.html';
+                    }
+                );
+            };
+
+            // Закрытие модального окна при клике на overlay
+            document.getElementById('modalOverlay').onclick = closeModal;
+        });
+    </script>
+</body>
+</html>

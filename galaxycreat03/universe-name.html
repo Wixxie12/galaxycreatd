@@ -1,0 +1,185 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Название вселенной - GalaxyCreat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        .universe-name-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .universe-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: #0ff0fc;
+            text-shadow: 0 0 15px rgba(15, 240, 252, 0.7);
+        }
+
+        .universe-subtitle {
+            font-size: 1.2rem;
+            color: #b0b0d0;
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        .name-input-container {
+            background: rgba(5, 10, 25, 0.8);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 0, 255, 0.3);
+            width: 100%;
+            max-width: 600px;
+            backdrop-filter: blur(10px);
+        }
+
+        .name-label {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #ff00ff;
+            font-weight: 600;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 1.2rem;
+            font-size: 1.8rem;
+            text-align: center;
+            background: rgba(20, 25, 50, 0.7);
+            border: 2px solid rgba(15, 240, 252, 0.3);
+            border-radius: 10px;
+            color: #fff;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+            .name-input:focus {
+                outline: none;
+                border-color: #ff00ff;
+                box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+            }
+
+            .name-input::placeholder {
+                color: #666699;
+                font-size: 1.5rem;
+            }
+
+        .name-hint {
+            color: #8888cc;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .confirm-button {
+            padding: 1.2rem 4rem;
+            font-size: 1.3rem;
+            background: linear-gradient(45deg, #0ff0fc, #ff00ff);
+            border: none;
+            border-radius: 12px;
+            color: #000;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .confirm-button:hover:not(:disabled) {
+                transform: scale(1.05);
+                box-shadow: 0 0 30px rgba(255, 0, 255, 0.8);
+            }
+
+            .confirm-button:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+    </style>
+</head>
+<body>
+    <div class="loading-screen" id="loadingScreen">
+        <div class="logo-loading">
+            <div class="logo-glow"></div>
+            <img src="images/logo.jpg" alt="GalaxyCreat" class="loading-logo">
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 1rem;">
+                <div class="logo-circle">
+                    <img src="images/logo.jpg" alt="GalaxyCreat Logo" class="logo-img">
+                    <div class="logo-glow-effect"></div>
+                </div>
+                <span class="logo-text">GalaxyCreat</span>
+            </a>
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html" class="nav-btn">Главная</a>
+            <a href="account.html" class="nav-btn">Аккаунт</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="universe-name-container">
+            <h1 class="universe-title">ДАЙТЕ ИМЯ ВАШЕЙ ВСЕЛЕННОЙ</h1>
+            <p class="universe-subtitle">Это название будет отображаться на карте, в истории мира и во всех событиях. Выберите его с душой.</p>
+
+            <div class="name-input-container">
+                <label class="name-label">Введите название ☆</label>
+                <input type="text"
+                       class="name-input"
+                       id="universeNameInput"
+                       placeholder="Например: Этерия, Нексус, Астрариум..."
+                       maxlength="50">
+                <p class="name-hint">Можно использовать буквы, цифры и пробелы. Максимум 50 символов.</p>
+
+                <button class="confirm-button" id="confirmNameButton" disabled>СОЗДАТЬ ВСЕЛЕННУЮ</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const nameInput = document.getElementById('universeNameInput');
+            const confirmButton = document.getElementById('confirmNameButton');
+
+            nameInput.addEventListener('input', function() {
+                const name = this.value.trim();
+                confirmButton.disabled = name.length < 3;
+            });
+
+            nameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !confirmButton.disabled) {
+                    confirmButton.click();
+                }
+            });
+
+            confirmButton.addEventListener('click', function() {
+                if (this.disabled) return;
+
+                const universeName = nameInput.value.trim();
+
+                // Сохраняем название в localStorage
+                localStorage.setItem('universeName', universeName);
+
+                // Эффект перехода
+                document.body.style.opacity = '0.7';
+                setTimeout(() => {
+                    window.location.href = 'planet-choice.html';
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>

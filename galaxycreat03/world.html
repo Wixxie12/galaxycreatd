@@ -1,0 +1,2026 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мир - GalaxyCreat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/world.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Основные стили для мира */
+        body.world-page {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #050510;
+            font-size: 12px;
+        }
+
+        .world-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: rgba(5, 10, 25, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(15, 240, 252, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            z-index: 1000;
+        }
+
+        .world-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            color: #0ff0fc;
+            text-shadow: 0 0 5px rgba(15, 240, 252, 0.5);
+        }
+
+        .world-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .world-main {
+            position: fixed;
+            top: 50px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+        }
+
+        .world-map {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            background: rgba(10, 15, 30, 0.8);
+        }
+
+        .map-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+        }
+
+        .map-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .settlement {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            cursor: move;
+            transition: all 0.3s ease;
+            border: 2px solid;
+            z-index: 10;
+        }
+
+            .settlement:hover {
+                transform: translate(-50%, -50%) scale(1.5);
+                z-index: 100;
+            }
+
+            .settlement.editing {
+                animation: pulse 1s infinite;
+                cursor: grabbing;
+            }
+
+            .settlement.human {
+                background: #4169e1;
+                border-color: #fff;
+            }
+
+            .settlement.elf {
+                background: #32cd32;
+                border-color: #fff;
+            }
+
+            .settlement.vampire {
+                background: #b22222;
+                border-color: #fff;
+            }
+
+            .settlement.fairy {
+                background: #ffd700;
+                border-color: #fff;
+            }
+
+            .settlement.custom {
+                background: #9400d3;
+                border-color: #fff;
+            }
+
+        .forest {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(34, 139, 34, 0.3);
+            border-radius: 50%;
+            border: 2px solid rgba(34, 139, 34, 0.5);
+            transform: translate(-50%, -50%);
+            cursor: move;
+        }
+
+            .forest.editing {
+                animation: pulse 1s infinite;
+                cursor: grabbing;
+            }
+
+        .mountain {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: rgba(139, 137, 137, 0.3);
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+            transform: translate(-50%, -50%);
+            cursor: move;
+        }
+
+            .mountain.editing {
+                animation: pulse 1s infinite;
+                cursor: grabbing;
+            }
+
+        .river {
+            position: absolute;
+            height: 4px;
+            background: rgba(30, 144, 255, 0.4);
+            border-radius: 2px;
+            transform-origin: left center;
+            cursor: move;
+        }
+
+            .river.editing {
+                animation: pulse 1s infinite;
+                cursor: grabbing;
+            }
+
+        /* Панели боковые */
+        .side-panel {
+            position: fixed;
+            top: 50px;
+            width: 280px;
+            height: calc(100vh - 50px);
+            background: rgba(5, 10, 25, 0.95);
+            backdrop-filter: blur(15px);
+            border-right: 1px solid rgba(15, 240, 252, 0.3);
+            z-index: 900;
+            transition: transform 0.3s ease;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+            .side-panel.left {
+                left: 0;
+                transform: translateX(-100%);
+            }
+
+            .side-panel.right {
+                right: 0;
+                transform: translateX(100%);
+                border-right: none;
+                border-left: 1px solid rgba(255, 0, 255, 0.3);
+            }
+
+            .side-panel.active {
+                transform: translateX(0);
+            }
+
+        .panel-toggle {
+            position: fixed;
+            top: 70px;
+            width: 40px;
+            height: 40px;
+            background: rgba(15, 240, 252, 0.2);
+            border: 1px solid rgba(15, 240, 252, 0.5);
+            border-radius: 0 8px 8px 0;
+            color: #0ff0fc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 800;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+
+            .panel-toggle:hover {
+                background: rgba(15, 240, 252, 0.3);
+                width: 45px;
+            }
+
+            .panel-toggle.right {
+                right: 0;
+                border-radius: 8px 0 0 8px;
+                border-color: rgba(255, 0, 255, 0.5);
+                background: rgba(255, 0, 255, 0.2);
+                color: #ff00ff;
+            }
+
+        .panel-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            color: #ff00ff;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(255, 0, 255, 0.3);
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 11px;
+        }
+
+        .stat-label {
+            color: #b0b0d0;
+        }
+
+        .stat-value {
+            color: #fff;
+            font-weight: 600;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .stat-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(20, 25, 50, 0.7);
+            border-radius: 2px;
+            margin-top: 3px;
+            overflow: hidden;
+        }
+
+        .stat-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0ff0fc, #ff00ff);
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+
+        /* События */
+        .events-container {
+            margin-top: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .event-item {
+            background: rgba(20, 25, 50, 0.5);
+            border-radius: 5px;
+            padding: 8px;
+            margin-bottom: 8px;
+            border-left: 3px solid;
+            font-size: 11px;
+            animation: fadeInUp 0.5s ease;
+        }
+
+            .event-item.success {
+                border-color: #55ff55;
+            }
+
+            .event-item.warning {
+                border-color: #ffaa55;
+            }
+
+            .event-item.danger {
+                border-color: #ff5555;
+            }
+
+            .event-item.info {
+                border-color: #0ff0fc;
+            }
+
+        .event-time {
+            color: #8888cc;
+            font-size: 9px;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        /* Выборы */
+        .choice-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(5, 10, 25, 0.98);
+            backdrop-filter: blur(20px);
+            border: 2px solid #ff00ff;
+            border-radius: 10px;
+            padding: 20px;
+            width: 90%;
+            max-width: 400px;
+            z-index: 2000;
+            display: none;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.5);
+        }
+
+            .choice-modal.active {
+                display: block;
+                animation: fadeInUp 0.3s ease;
+            }
+
+        .choice-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            color: #ff00ff;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .choice-text {
+            color: #fff;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .choice-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .choice-option {
+            padding: 8px;
+            background: rgba(20, 25, 50, 0.7);
+            border: 1px solid rgba(15, 240, 252, 0.3);
+            border-radius: 5px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 11px;
+        }
+
+            .choice-option:hover {
+                border-color: #ff00ff;
+                transform: translateY(-2px);
+            }
+
+        .choice-timer {
+            height: 3px;
+            background: rgba(20, 25, 50, 0.7);
+            border-radius: 1px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .choice-timer-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #0ff0fc, #ff00ff);
+            width: 100%;
+            border-radius: 1px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1999;
+            display: none;
+        }
+
+            .modal-overlay.active {
+                display: block;
+            }
+
+        .notification-bell {
+            position: relative;
+            width: 35px;
+            height: 35px;
+            background: rgba(255, 0, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid #ff00ff;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+            .notification-bell:hover {
+                background: rgba(255, 0, 255, 0.4);
+                transform: scale(1.1);
+            }
+
+            .notification-bell.has-notifications::after {
+                content: '';
+                position: absolute;
+                top: -3px;
+                right: -3px;
+                width: 8px;
+                height: 8px;
+                background: #ff5555;
+                border-radius: 50%;
+                animation: pulse-notification 2s infinite;
+            }
+
+        /* Население в панели */
+        .population-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+
+        .population-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px;
+            background: rgba(20, 25, 50, 0.3);
+            border-radius: 4px;
+            margin-bottom: 4px;
+            font-size: 11px;
+        }
+
+        .population-name {
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .population-icon {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            border: 1px solid;
+        }
+
+        .population-count {
+            color: #0ff0fc;
+            font-weight: 600;
+        }
+
+        .population-change {
+            font-size: 9px;
+            margin-left: 5px;
+        }
+
+            .population-change.positive {
+                color: #55ff55;
+            }
+
+            .population-change.negative {
+                color: #ff5555;
+            }
+
+        /* Флора и фауна */
+        .fauna-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 0;
+            font-size: 11px;
+        }
+
+        .fauna-name {
+            color: #b0b0d0;
+        }
+
+        .fauna-percent {
+            color: #ff00ff;
+            font-weight: 600;
+        }
+
+        /* Правительство */
+        .government-info {
+            font-size: 11px;
+            line-height: 1.4;
+            color: #b0b0d0;
+        }
+
+        .leader-item {
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .leader-region {
+            color: #0ff0fc;
+            font-weight: 600;
+        }
+
+        .leader-type {
+            color: #ff00ff;
+            font-size: 10px;
+        }
+
+        /* Всплывающие подсказки */
+        .tooltip {
+            position: absolute;
+            background: rgba(5, 10, 25, 0.95);
+            border: 1px solid #0ff0fc;
+            border-radius: 5px;
+            padding: 8px;
+            color: #fff;
+            font-size: 11px;
+            z-index: 1000;
+            pointer-events: none;
+            max-width: 200px;
+            box-shadow: 0 0 10px rgba(15, 240, 252, 0.3);
+        }
+
+        /* Панель редактирования */
+        .edit-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(5, 10, 25, 0.95);
+            backdrop-filter: blur(15px);
+            border: 2px solid #0ff0fc;
+            border-radius: 10px;
+            padding: 15px;
+            z-index: 900;
+            display: none;
+            box-shadow: 0 0 20px rgba(15, 240, 252, 0.3);
+        }
+
+            .edit-panel.active {
+                display: block;
+                animation: fadeInUp 0.3s ease;
+            }
+
+        .edit-title {
+            color: #0ff0fc;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .edit-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .edit-btn {
+            padding: 8px 15px;
+            background: rgba(20, 25, 50, 0.7);
+            border: 1px solid rgba(15, 240, 252, 0.3);
+            border-radius: 5px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 11px;
+            transition: all 0.3s ease;
+        }
+
+            .edit-btn:hover {
+                background: rgba(15, 240, 252, 0.2);
+                border-color: #0ff0fc;
+            }
+
+            .edit-btn.active {
+                background: rgba(15, 240, 252, 0.3);
+                border-color: #0ff0fc;
+                color: #0ff0fc;
+            }
+
+        /* Анимации */
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse-notification {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 0, 255, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 0, 255, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 0, 255, 0);
+            }
+        }
+
+        /* Легенда */
+        .legend {
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .legend-title {
+            color: #ff00ff;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+            font-size: 10px;
+            color: #b0b0d0;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1px solid #fff;
+        }
+
+            .legend-color.human {
+                background: #4169e1;
+            }
+
+            .legend-color.elf {
+                background: #32cd32;
+            }
+
+            .legend-color.vampire {
+                background: #b22222;
+            }
+
+            .legend-color.fairy {
+                background: #ffd700;
+            }
+
+            .legend-color.custom {
+                background: #9400d3;
+            }
+
+            .legend-color.forest {
+                background: rgba(34, 139, 34, 0.3);
+                border-color: rgba(34, 139, 34, 0.5);
+            }
+
+            .legend-color.mountain {
+                background: rgba(139, 137, 137, 0.3);
+                border: none;
+                clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+                width: 14px;
+                height: 14px;
+            }
+
+            .legend-color.river {
+                background: rgba(30, 144, 255, 0.4);
+                border-radius: 2px;
+                width: 20px;
+                height: 4px;
+                border: none;
+            }
+    </style>
+</head>
+<body class="world-page">
+    <!-- Модальное окно выбора -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="choice-modal" id="choiceModal">
+        <h2 class="choice-title">ТРЕБУЕТСЯ РЕШЕНИЕ</h2>
+        <p class="choice-text" id="choiceText"></p>
+        <div class="choice-options" id="choiceOptions"></div>
+        <div class="choice-timer">
+            <div class="choice-timer-bar" id="choiceTimerBar"></div>
+        </div>
+        <p style="color: #8888cc; font-size: 10px; text-align: center; margin-top: 5px;">
+            Автовыбор через: <span id="timerCount">7</span> сек
+        </p>
+    </div>
+
+    <!-- Панель редактирования -->
+    <div class="edit-panel" id="editPanel">
+        <div class="edit-title">РЕДАКТИРОВАНИЕ КАРТЫ</div>
+        <div class="edit-buttons">
+            <button class="edit-btn" id="editSettlementsBtn">Перемещать поселения</button>
+            <button class="edit-btn" id="editNatureBtn">Перемещать природу</button>
+            <button class="edit-btn" id="saveMapBtn">Сохранить карту</button>
+            <button class="edit-btn" id="cancelEditBtn">Отменить редактирование</button>
+        </div>
+    </div>
+
+    <!-- Шапка -->
+    <div class="world-header">
+        <div class="logo-container" style="display: flex; align-items: center; gap: 10px;">
+            <div class="logo-circle" style="width: 30px; height: 30px;">
+                <img src="images/logo.jpg" alt="Logo" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <span class="world-title" id="worldNameTitle">GalaxyCreat</span>
+        </div>
+
+        <div class="world-actions">
+            <button class="nav-btn" id="editMapBtn" style="padding: 6px 12px; font-size: 11px;">Редактировать карту</button>
+            <div class="notification-bell" id="notificationBell" title="События">🔔</div>
+            <a href="account.html" class="nav-btn" style="padding: 6px 12px; font-size: 11px;">Аккаунт</a>
+            <a href="index.html" class="nav-btn" style="padding: 6px 12px; font-size: 11px;">Главная</a>
+        </div>
+    </div>
+
+    <!-- Кнопки открытия панелей -->
+    <div class="panel-toggle left" id="leftPanelToggle" title="Статистика мира">📊</div>
+    <div class="panel-toggle right" id="rightPanelToggle" title="События и выборы">📜</div>
+
+    <!-- Левая панель -->
+    <div class="side-panel left" id="leftPanel">
+        <h3 class="panel-title">СТАТИСТИКА МИРА</h3>
+        <div id="worldStats"></div>
+
+        <h3 class="panel-title" style="margin-top: 20px;">НАСЕЛЕНИЕ</h3>
+        <div class="population-list" id="populationList"></div>
+
+        <h3 class="panel-title" style="margin-top: 20px;">ФЛОРА И ФАУНА</h3>
+        <div id="faunaStats"></div>
+
+        <h3 class="panel-title" style="margin-top: 20px;">ПРАВИТЕЛЬСТВО</h3>
+        <div id="governmentStats"></div>
+
+        <!-- Легенда -->
+        <div class="legend">
+            <h3 class="legend-title">ЛЕГЕНДА КАРТЫ</h3>
+            <div class="legend-item">
+                <div class="legend-color human"></div>
+                <span>Люди</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color elf"></div>
+                <span>Эльфы</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color vampire"></div>
+                <span>Вампиры</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color fairy"></div>
+                <span>Феи</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color custom"></div>
+                <span>Кастомные расы</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color forest"></div>
+                <span>Лес</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color mountain"></div>
+                <span>Горы</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color river"></div>
+                <span>Реки</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Правая панель -->
+    <div class="side-panel right" id="rightPanel">
+        <h3 class="panel-title">СОБЫТИЯ</h3>
+        <div class="events-container" id="eventsList"></div>
+
+        <div style="margin-top: 20px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+            <h3 class="panel-title">НАСТРОЙКИ ВРЕМЕНИ</h3>
+            <div class="stat-item">
+                <span class="stat-label">События:</span>
+                <span class="stat-value">каждые 3 сек</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Выборы:</span>
+                <span class="stat-value">каждые 20 сек</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Время на выбор:</span>
+                <span class="stat-value">7 сек</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Население:</span>
+                <span class="stat-value">каждые 5 сек</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основная карта -->
+    <div class="world-main">
+        <div class="world-map" id="worldMap">
+            <div class="map-background" id="mapBackground"></div>
+            <div class="map-content" id="mapContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Глобальные переменные
+        let worldData = {};
+        let populationData = {};
+        let faunaData = {};
+        let governmentData = {};
+        let selectedLaws = [];
+        let selectedPlanet = 'viridia';
+        let universeName = 'Моя Вселенная';
+
+        // Настройки времени
+        const EVENT_INTERVAL = 3000; // 3 секунды
+        const CHOICE_INTERVAL = 20000; // 20 секунд
+        const CHOICE_TIMER = 7000; // 7 секунд на выбор
+        const POPULATION_UPDATE_INTERVAL = 5000; // 5 секунд
+
+        // Переменные для редактирования
+        let isEditingSettlements = false;
+        let isEditingNature = false;
+        let draggedElement = null;
+        let dragOffsetX = 0;
+        let dragOffsetY = 0;
+
+        // Таймеры
+        let eventTimer = null;
+        let choiceTimer = null;
+        let populationTimer = null;
+        let choiceModalTimer = null;
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function () {
+            loadWorldData();
+            initWorld();
+            setupEventListeners();
+            startWorldSimulation();
+
+            // Автоматически открываем левую панель
+            setTimeout(() => {
+                document.getElementById('leftPanel').classList.add('active');
+                document.getElementById('leftPanelToggle').style.left = '280px';
+            }, 500);
+        });
+
+        function loadWorldData() {
+            try {
+                universeName = localStorage.getItem('universeName') || 'Моя Вселенная';
+                selectedPlanet = localStorage.getItem('selectedPlanet') || 'viridia';
+                populationData = JSON.parse(localStorage.getItem('populationData') || '{}');
+                faunaData = JSON.parse(localStorage.getItem('faunaData') || '{}');
+                selectedLaws = JSON.parse(localStorage.getItem('selectedLaws') || '[]');
+                governmentData = JSON.parse(localStorage.getItem('governmentData') || '{}');
+                worldData = JSON.parse(localStorage.getItem('worldData') || '{}');
+
+                // Загружаем сохраненные позиции точек
+                const savedMap = localStorage.getItem('worldMapPositions');
+                if (savedMap) {
+                    worldData.mapPositions = JSON.parse(savedMap);
+                }
+
+                // Устанавливаем название мира
+                document.getElementById('worldNameTitle').textContent = universeName;
+
+            } catch (e) {
+                console.error('Ошибка загрузки данных:', e);
+            }
+        }
+
+        function initWorld() {
+            setupMap();
+            updateStats();
+            renderPopulation();
+            renderFauna();
+            renderGovernment();
+        }
+
+        function setupMap() {
+            const mapBackground = document.getElementById('mapBackground');
+            const mapContent = document.getElementById('mapContent');
+
+            // Устанавливаем фон карты
+            const planetBackgrounds = {
+                viridia: 'https://rudalle.ru/api/image/proxy/6952fbad-a4f8-4e56-aab4-b3ec678fce4f',
+                drascora: 'https://rudalle.ru/api/image/proxy/406166fd-fe53-488b-a059-27044983aba0'
+            };
+
+            if (planetBackgrounds[selectedPlanet]) {
+                mapBackground.style.backgroundImage = `url('${planetBackgrounds[selectedPlanet]}')`;
+            }
+
+            // Очищаем карту
+            mapContent.innerHTML = '';
+
+            // Создаем элементы карты
+            createMapElements();
+        }
+
+        function createMapElements() {
+            const mapContent = document.getElementById('mapContent');
+
+            // Загружаем сохраненные позиции или создаем новые
+            if (worldData.mapPositions) {
+                // Восстанавливаем сохраненные позиции
+                restoreMapPositions();
+            } else {
+                // Создаем новые элементы
+                createForests(15);
+                createMountains(10);
+                createRivers(3);
+                createSettlements();
+            }
+        }
+
+        function restoreMapPositions() {
+            const mapContent = document.getElementById('mapContent');
+            const positions = worldData.mapPositions;
+
+            // Восстанавливаем леса
+            positions.forests?.forEach((forest, index) => {
+                const forestEl = document.createElement('div');
+                forestEl.className = 'forest';
+                forestEl.id = `forest_${index}`;
+                forestEl.style.left = forest.left;
+                forestEl.style.top = forest.top;
+                forestEl.style.width = forest.width;
+                forestEl.style.height = forest.height;
+                forestEl.title = 'Лесной массив';
+
+                setupDragAndDrop(forestEl, 'forest');
+                mapContent.appendChild(forestEl);
+            });
+
+            // Восстанавливаем горы
+            positions.mountains?.forEach((mountain, index) => {
+                const mountainEl = document.createElement('div');
+                mountainEl.className = 'mountain';
+                mountainEl.id = `mountain_${index}`;
+                mountainEl.style.left = mountain.left;
+                mountainEl.style.top = mountain.top;
+                mountainEl.title = 'Горная цепь';
+
+                setupDragAndDrop(mountainEl, 'mountain');
+                mapContent.appendChild(mountainEl);
+            });
+
+            // Восстанавливаем реки
+            positions.rivers?.forEach((river, index) => {
+                const riverEl = document.createElement('div');
+                riverEl.className = 'river';
+                riverEl.id = `river_${index}`;
+                riverEl.style.left = river.left;
+                riverEl.style.top = river.top;
+                riverEl.style.width = river.width;
+                riverEl.style.transform = river.transform;
+                riverEl.title = 'Река';
+
+                setupDragAndDrop(riverEl, 'river');
+                mapContent.appendChild(riverEl);
+            });
+
+            // Восстанавливаем поселения
+            positions.settlements?.forEach((settlement, index) => {
+                const settlementEl = document.createElement('div');
+                settlementEl.className = `settlement ${settlement.race}`;
+                settlementEl.id = `settlement_${index}`;
+                settlementEl.style.left = settlement.left;
+                settlementEl.style.top = settlement.top;
+                settlementEl.title = `${settlement.name}\nНаселение: ${settlement.population}`;
+
+                setupDragAndDrop(settlementEl, 'settlement');
+                setupTooltip(settlementEl);
+                mapContent.appendChild(settlementEl);
+            });
+        }
+
+        function createForests(count) {
+            const mapContent = document.getElementById('mapContent');
+            const forests = [];
+
+            for (let i = 0; i < count; i++) {
+                const forest = document.createElement('div');
+                forest.className = 'forest';
+                forest.id = `forest_${i}`;
+
+                // Используем сохраненные позиции или случайные
+                if (worldData.mapPositions?.forests?.[i]) {
+                    forest.style.left = worldData.mapPositions.forests[i].left;
+                    forest.style.top = worldData.mapPositions.forests[i].top;
+                    forest.style.width = worldData.mapPositions.forests[i].width;
+                    forest.style.height = worldData.mapPositions.forests[i].height;
+                } else {
+                    forest.style.left = `${10 + Math.random() * 80}%`;
+                    forest.style.top = `${10 + Math.random() * 80}%`;
+                    const size = 15 + Math.random() * 15;
+                    forest.style.width = `${size}px`;
+                    forest.style.height = `${size}px`;
+                }
+
+                forest.title = 'Лесной массив';
+                forests.push({
+                    left: forest.style.left,
+                    top: forest.style.top,
+                    width: forest.style.width,
+                    height: forest.style.height
+                });
+
+                setupDragAndDrop(forest, 'forest');
+                mapContent.appendChild(forest);
+            }
+
+            // Сохраняем позиции
+            if (!worldData.mapPositions) worldData.mapPositions = {};
+            worldData.mapPositions.forests = forests;
+        }
+
+        function createMountains(count) {
+            const mapContent = document.getElementById('mapContent');
+            const mountains = [];
+
+            for (let i = 0; i < count; i++) {
+                const mountain = document.createElement('div');
+                mountain.className = 'mountain';
+                mountain.id = `mountain_${i}`;
+
+                // Используем сохраненные позиции или случайные
+                if (worldData.mapPositions?.mountains?.[i]) {
+                    mountain.style.left = worldData.mapPositions.mountains[i].left;
+                    mountain.style.top = worldData.mapPositions.mountains[i].top;
+                } else {
+                    mountain.style.left = `${10 + Math.random() * 80}%`;
+                    mountain.style.top = `${10 + Math.random() * 80}%`;
+                }
+
+                mountain.title = 'Горная цепь';
+                mountains.push({
+                    left: mountain.style.left,
+                    top: mountain.style.top
+                });
+
+                setupDragAndDrop(mountain, 'mountain');
+                mapContent.appendChild(mountain);
+            }
+
+            // Сохраняем позиции
+            if (!worldData.mapPositions) worldData.mapPositions = {};
+            worldData.mapPositions.mountains = mountains;
+        }
+
+        function createRivers(count) {
+            const mapContent = document.getElementById('mapContent');
+            const rivers = [];
+
+            for (let i = 0; i < count; i++) {
+                const river = document.createElement('div');
+                river.className = 'river';
+                river.id = `river_${i}`;
+
+                // Используем сохраненные позиции или создаем новые
+                if (worldData.mapPositions?.rivers?.[i]) {
+                    river.style.left = worldData.mapPositions.rivers[i].left;
+                    river.style.top = worldData.mapPositions.rivers[i].top;
+                    river.style.width = worldData.mapPositions.rivers[i].width;
+                    river.style.transform = worldData.mapPositions.rivers[i].transform;
+                } else {
+                    const startX = 10 + Math.random() * 30;
+                    const startY = 10 + Math.random() * 80;
+                    const endX = 60 + Math.random() * 30;
+                    const endY = 10 + Math.random() * 80;
+
+                    const length = Math.sqrt(Math.pow(endX - startX, 2) + Math.pow(endY - startY, 2));
+                    const angle = Math.atan2(endY - startY, endX - startX) * (180 / Math.PI);
+
+                    river.style.left = `${startX}%`;
+                    river.style.top = `${startY}%`;
+                    river.style.width = `${length}%`;
+                    river.style.transform = `rotate(${angle}deg)`;
+                }
+
+                river.title = 'Река';
+                rivers.push({
+                    left: river.style.left,
+                    top: river.style.top,
+                    width: river.style.width,
+                    transform: river.style.transform
+                });
+
+                setupDragAndDrop(river, 'river');
+                mapContent.appendChild(river);
+            }
+
+            // Сохраняем позиции
+            if (!worldData.mapPositions) worldData.mapPositions = {};
+            worldData.mapPositions.rivers = rivers;
+        }
+
+        function createSettlements() {
+            const mapContent = document.getElementById('mapContent');
+            const settlements = [];
+
+            // Определяем расы из данных населения
+            const races = {
+                human: { name: 'Люди', count: populationData.races?.human?.value || 150000 },
+                elf: { name: 'Эльфы', count: populationData.races?.elf?.value || 100000 },
+                vampire: { name: 'Вампиры', count: populationData.races?.vampire?.value || 50000 },
+                fairy: { name: 'Феи', count: populationData.races?.fairy?.value || 75000 }
+            };
+
+            // Добавляем кастомные расы
+            if (populationData.customRaces) {
+                populationData.customRaces.forEach((race, index) => {
+                    races[`custom_${index}`] = {
+                        name: race.name || 'Кастомная раса',
+                        count: race.count || 0
+                    };
+                });
+            }
+
+            let settlementIndex = 0;
+
+            // Создаем поселения для каждой расы
+            Object.entries(races).forEach(([raceId, raceData]) => {
+                if (raceData.count > 0) {
+                    const settlementCount = Math.max(1, Math.floor(raceData.count / 50000));
+
+                    for (let i = 0; i < settlementCount; i++) {
+                        const settlement = document.createElement('div');
+                        const raceClass = raceId.split('_')[0];
+                        settlement.className = `settlement ${raceClass}`;
+                        settlement.id = `settlement_${settlementIndex}`;
+
+                        // Используем сохраненные позиции или случайные
+                        if (worldData.mapPositions?.settlements?.[settlementIndex]) {
+                            settlement.style.left = worldData.mapPositions.settlements[settlementIndex].left;
+                            settlement.style.top = worldData.mapPositions.settlements[settlementIndex].top;
+                        } else {
+                            settlement.style.left = `${10 + Math.random() * 80}%`;
+                            settlement.style.top = `${10 + Math.random() * 80}%`;
+                        }
+
+                        const populationPerSettlement = Math.floor(raceData.count / settlementCount);
+                        settlement.title = `${raceData.name}\nНаселение: ${populationPerSettlement.toLocaleString()}`;
+
+                        settlements.push({
+                            race: raceClass,
+                            name: raceData.name,
+                            population: populationPerSettlement.toLocaleString(),
+                            left: settlement.style.left,
+                            top: settlement.style.top
+                        });
+
+                        setupDragAndDrop(settlement, 'settlement');
+                        setupTooltip(settlement);
+                        mapContent.appendChild(settlement);
+
+                        settlementIndex++;
+                    }
+                }
+            });
+
+            // Сохраняем позиции
+            if (!worldData.mapPositions) worldData.mapPositions = {};
+            worldData.mapPositions.settlements = settlements;
+        }
+
+        function setupDragAndDrop(element, type) {
+            element.addEventListener('mousedown', startDrag);
+            element.addEventListener('touchstart', startDragTouch);
+
+            function startDrag(e) {
+                if ((type === 'settlement' && !isEditingSettlements) ||
+                    (type !== 'settlement' && !isEditingNature)) {
+                    return;
+                }
+
+                e.preventDefault();
+                draggedElement = element;
+                element.classList.add('editing');
+
+                const rect = element.getBoundingClientRect();
+                const mapRect = document.getElementById('worldMap').getBoundingClientRect();
+
+                if (e.type === 'mousedown') {
+                    dragOffsetX = e.clientX - rect.left;
+                    dragOffsetY = e.clientY - rect.top;
+
+                    document.addEventListener('mousemove', drag);
+                    document.addEventListener('mouseup', stopDrag);
+                }
+            }
+
+            function startDragTouch(e) {
+                if ((type === 'settlement' && !isEditingSettlements) ||
+                    (type !== 'settlement' && !isEditingNature)) {
+                    return;
+                }
+
+                e.preventDefault();
+                draggedElement = element;
+                element.classList.add('editing');
+
+                const touch = e.touches[0];
+                const rect = element.getBoundingClientRect();
+                const mapRect = document.getElementById('worldMap').getBoundingClientRect();
+
+                dragOffsetX = touch.clientX - rect.left;
+                dragOffsetY = touch.clientY - rect.top;
+
+                document.addEventListener('touchmove', dragTouch);
+                document.addEventListener('touchend', stopDrag);
+            }
+
+            function drag(e) {
+                if (!draggedElement) return;
+
+                const mapRect = document.getElementById('worldMap').getBoundingClientRect();
+                let x = e.clientX - dragOffsetX - mapRect.left;
+                let y = e.clientY - dragOffsetY - mapRect.top;
+
+                // Ограничиваем движение в пределах карты
+                x = Math.max(0, Math.min(x, mapRect.width - 10));
+                y = Math.max(0, Math.min(y, mapRect.height - 10));
+
+                const percentX = (x / mapRect.width) * 100;
+                const percentY = (y / mapRect.height) * 100;
+
+                draggedElement.style.left = `${percentX}%`;
+                draggedElement.style.top = `${percentY}%`;
+            }
+
+            function dragTouch(e) {
+                if (!draggedElement) return;
+
+                const touch = e.touches[0];
+                const mapRect = document.getElementById('worldMap').getBoundingClientRect();
+                let x = touch.clientX - dragOffsetX - mapRect.left;
+                let y = touch.clientY - dragOffsetY - mapRect.top;
+
+                // Ограничиваем движение в пределах карты
+                x = Math.max(0, Math.min(x, mapRect.width - 10));
+                y = Math.max(0, Math.min(y, mapRect.height - 10));
+
+                const percentX = (x / mapRect.width) * 100;
+                const percentY = (y / mapRect.height) * 100;
+
+                draggedElement.style.left = `${percentX}%`;
+                draggedElement.style.top = `${percentY}%`;
+            }
+
+            function stopDrag() {
+                if (draggedElement) {
+                    draggedElement.classList.remove('editing');
+                    draggedElement = null;
+
+                    // Сохраняем позицию элемента
+                    saveElementPosition(element);
+                }
+
+                document.removeEventListener('mousemove', drag);
+                document.removeEventListener('mouseup', stopDrag);
+                document.removeEventListener('touchmove', dragTouch);
+                document.removeEventListener('touchend', stopDrag);
+            }
+        }
+
+        function saveElementPosition(element) {
+            if (!worldData.mapPositions) worldData.mapPositions = {};
+
+            const id = element.id;
+            const type = id.split('_')[0];
+            const index = parseInt(id.split('_')[1]);
+
+            const positionData = {
+                left: element.style.left,
+                top: element.style.top
+            };
+
+            // Для лесов сохраняем размер
+            if (type === 'forest') {
+                positionData.width = element.style.width;
+                positionData.height = element.style.height;
+            }
+
+            // Для рек сохраняем размер и поворот
+            if (type === 'river') {
+                positionData.width = element.style.width;
+                positionData.transform = element.style.transform;
+            }
+
+            // Для поселений сохраняем расу и название
+            if (type === 'settlement') {
+                const race = element.className.split(' ')[1];
+                const titleParts = element.title.split('\n');
+                positionData.race = race;
+                positionData.name = titleParts[0];
+                positionData.population = titleParts[1]?.replace('Население: ', '') || '0';
+            }
+
+            // Инициализируем массив для типа, если его нет
+            if (!worldData.mapPositions[type + 's']) {
+                worldData.mapPositions[type + 's'] = [];
+            }
+
+            // Обновляем позицию
+            worldData.mapPositions[type + 's'][index] = positionData;
+        }
+
+        function saveMapPositions() {
+            localStorage.setItem('worldMapPositions', JSON.stringify(worldData.mapPositions));
+            localStorage.setItem('worldData', JSON.stringify(worldData));
+            alert('Позиции на карте сохранены!');
+        }
+
+        function setupTooltip(element) {
+            element.addEventListener('mouseenter', function (e) {
+                showTooltip(e, this.title);
+            });
+
+            element.addEventListener('mouseleave', hideTooltip);
+            element.addEventListener('mousedown', hideTooltip);
+            element.addEventListener('touchstart', hideTooltip);
+        }
+
+        function showTooltip(event, text) {
+            hideTooltip();
+
+            const tooltip = document.createElement('div');
+            tooltip.className = 'tooltip';
+            tooltip.textContent = text;
+            tooltip.id = 'currentTooltip';
+
+            document.body.appendChild(tooltip);
+
+            let x, y;
+
+            if (event.type.includes('touch')) {
+                x = event.touches[0].clientX + 10;
+                y = event.touches[0].clientY + 10;
+            } else {
+                x = event.clientX + 10;
+                y = event.clientY + 10;
+            }
+
+            // Корректируем позицию, чтобы tooltip не выходил за экран
+            const tooltipRect = tooltip.getBoundingClientRect();
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+
+            if (x + tooltipRect.width > windowWidth) {
+                x = windowWidth - tooltipRect.width - 10;
+            }
+
+            if (y + tooltipRect.height > windowHeight) {
+                y = windowHeight - tooltipRect.height - 10;
+            }
+
+            tooltip.style.left = `${x}px`;
+            tooltip.style.top = `${y}px`;
+        }
+
+        function hideTooltip() {
+            const tooltip = document.getElementById('currentTooltip');
+            if (tooltip) {
+                tooltip.remove();
+            }
+        }
+
+        function updateStats() {
+            // Рассчитываем базовую статистику
+            const totalPopulation = calculateTotalPopulation();
+            const stats = calculateWorldStats();
+
+            // Обновляем статистику мира
+            const worldStatsHTML = `
+                    <div class="stat-item">
+                        <span class="stat-label">Население:</span>
+                        <span class="stat-value">${totalPopulation.toLocaleString()}</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Экономика:</span>
+                        <span class="stat-value">${stats.economy}%</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" style="width: ${stats.economy}%"></div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Довольство:</span>
+                        <span class="stat-value">${stats.satisfaction}%</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" style="width: ${stats.satisfaction}%"></div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Коррупция:</span>
+                        <span class="stat-value">${stats.corruption}%</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" style="width: ${stats.corruption}%"></div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Риск войны:</span>
+                        <span class="stat-value">${stats.warRisk}%</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" style="width: ${stats.warRisk}%"></div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Магия:</span>
+                        <span class="stat-value">${stats.magicLevel}%</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" style="width: ${stats.magicLevel}%"></div>
+                    </div>
+                `;
+
+            document.getElementById('worldStats').innerHTML = worldStatsHTML;
+        }
+
+        function calculateTotalPopulation() {
+            let total = 0;
+
+            // Основные расы
+            if (populationData.races) {
+                Object.values(populationData.races).forEach(race => {
+                    total += race.value || 0;
+                });
+            }
+
+            // Кастомные расы
+            if (populationData.customRaces) {
+                populationData.customRaces.forEach(race => {
+                    total += race.count || 0;
+                });
+            }
+
+            return total;
+        }
+
+        function calculateWorldStats() {
+            const stats = {
+                economy: 50,
+                satisfaction: 70,
+                corruption: 20,
+                warRisk: 10,
+                magicLevel: 50
+            };
+
+            // Эффекты от законов
+            selectedLaws.forEach(law => {
+                switch (law) {
+                    case 'magic_ban':
+                        stats.warRisk += 45; // 45% вероятность войны
+                        stats.satisfaction -= 20;
+                        stats.magicLevel -= 30;
+                        break;
+                    case 'magic_unlimited':
+                        stats.magicLevel += 30;
+                        stats.warRisk += 15;
+                        break;
+                    case 'dictatorship':
+                        stats.corruption += 30;
+                        stats.warRisk += 20;
+                        stats.satisfaction -= 15;
+                        break;
+                    case 'equality':
+                        stats.satisfaction += 25;
+                        stats.warRisk -= 15;
+                        stats.corruption -= 10;
+                        break;
+                    case 'isolationism':
+                        stats.warRisk += 25;
+                        stats.economy -= 15;
+                        stats.satisfaction -= 10;
+                        break;
+                    case 'common_council':
+                        stats.satisfaction += 15;
+                        stats.warRisk -= 10;
+                        break;
+                }
+            });
+
+            // Эффекты от населения (магические существа увеличивают риск войны)
+            const magicPopulation = (populationData.races?.fairy?.value || 0) +
+                (populationData.races?.elf?.value || 0) * 0.5;
+
+            if (magicPopulation > 100000) {
+                const magicEffect = Math.floor(magicPopulation / 50000) * 5;
+                stats.warRisk += magicEffect;
+                stats.magicLevel += magicEffect;
+            }
+
+            // Случайные колебания
+            stats.economy += Math.random() * 4 - 2;
+            stats.satisfaction += Math.random() * 3 - 1.5;
+            stats.corruption += Math.random() * 2 - 1;
+            stats.warRisk += Math.random() * 5 - 2.5;
+            stats.magicLevel += Math.random() * 3 - 1.5;
+
+            // Ограничиваем значения
+            Object.keys(stats).forEach(key => {
+                stats[key] = Math.max(0, Math.min(100, Math.round(stats[key])));
+            });
+
+            return stats;
+        }
+
+        function renderPopulation() {
+            let html = '';
+
+            // Основные расы
+            const mainRaces = [
+                { id: 'human', name: 'Люди', color: '#4169e1', count: populationData.races?.human?.value || 0 },
+                { id: 'elf', name: 'Эльфы', color: '#32cd32', count: populationData.races?.elf?.value || 0 },
+                { id: 'vampire', name: 'Вампиры', color: '#b22222', count: populationData.races?.vampire?.value || 0 },
+                { id: 'fairy', name: 'Феи', color: '#ffd700', count: populationData.races?.fairy?.value || 0 }
+            ];
+
+            mainRaces.forEach(race => {
+                if (race.count > 0) {
+                    const change = calculatePopulationChange(race.id);
+                    html += `
+                            <div class="population-item">
+                                <div class="population-name">
+                                    <div class="population-icon" style="background: ${race.color};"></div>
+                                    ${race.name}
+                                </div>
+                                <div class="population-count">
+                                    ${race.count.toLocaleString()}
+                                    ${change !== 0 ? `
+                                        <span class="population-change ${change > 0 ? 'positive' : 'negative'}">
+                                            ${change > 0 ? '+' : ''}${Math.abs(change)}%
+                                        </span>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        `;
+                }
+            });
+
+            // Кастомные расы
+            if (populationData.customRaces) {
+                populationData.customRaces.forEach((race, index) => {
+                    if (race.count > 0) {
+                        html += `
+                                <div class="population-item">
+                                    <div class="population-name">
+                                        <div class="population-icon" style="background: #9400d3;"></div>
+                                        ${race.name}
+                                    </div>
+                                    <div class="population-count">${race.count.toLocaleString()}</div>
+                                </div>
+                            `;
+                    }
+                });
+            }
+
+            document.getElementById('populationList').innerHTML = html || '<div style="color: #8888cc; font-size: 11px; text-align: center;">Нет данных</div>';
+        }
+
+        function calculatePopulationChange(raceId) {
+            // Симуляция изменения населения на основе законов и условий
+            let change = 0;
+
+            // Запрет магии уменьшает магические расы на 30%
+            if (selectedLaws.includes('magic_ban')) {
+                if (raceId === 'fairy' || raceId === 'elf') {
+                    change = -30;
+                }
+            }
+
+            // Диктатура уменьшает все расы кроме людей
+            if (selectedLaws.includes('dictatorship') && raceId !== 'human') {
+                change -= 15;
+            }
+
+            // Равенство увеличивает все расы
+            if (selectedLaws.includes('equality')) {
+                change += 10;
+            }
+
+            // Свободная магия увеличивает магические расы
+            if (selectedLaws.includes('magic_unlimited') && (raceId === 'fairy' || raceId === 'elf')) {
+                change += 20;
+            }
+
+            // Случайные факторы
+            change += Math.random() * 10 - 5;
+
+            return Math.round(change);
+        }
+
+        function renderFauna() {
+            let html = '';
+
+            const faunaTypes = [
+                { id: 'predator', name: 'Хищники', percent: faunaData.predator || 30 },
+                { id: 'herbivore', name: 'Травоядные', percent: faunaData.herbivore || 40 },
+                { id: 'fantastic', name: 'Фантастические', percent: faunaData.fantastic || 20 },
+                { id: 'rare', name: 'Редкие', percent: faunaData.rare || 10 }
+            ];
+
+            faunaTypes.forEach(type => {
+                if (type.percent > 0) {
+                    html += `
+                            <div class="fauna-item">
+                                <span class="fauna-name">${type.name}</span>
+                                <span class="fauna-percent">${type.percent}%</span>
+                            </div>
+                        `;
+                }
+            });
+
+            document.getElementById('faunaStats').innerHTML = html || '<div style="color: #8888cc; font-size: 11px; text-align: center;">Нет данных</div>';
+        }
+
+        function renderGovernment() {
+            let html = '';
+
+            if (governmentData.type) {
+                const govTypes = {
+                    monarchy: 'Монархия',
+                    council: 'Совет Старейшин',
+                    republic: 'Народная Республика',
+                    anarchy: 'Без правительства'
+                };
+
+                html += `<div class="government-info">Тип: <strong>${govTypes[governmentData.type] || governmentData.type}</strong></div>`;
+
+                if (governmentData.leaders && governmentData.type !== 'anarchy') {
+                    html += '<div style="margin-top: 10px;">Лидеры:</div>';
+
+                    const leaderNames = {
+                        capital: 'Столица',
+                        border: 'Границы',
+                        trade: 'Торговля',
+                        magic: 'Магия',
+                        rural: 'Сельские земли'
+                    };
+
+                    Object.entries(governmentData.leaders).forEach(([region, leader]) => {
+                        if (leader) {
+                            html += `
+                                    <div class="leader-item">
+                                        <div class="leader-region">${leaderNames[region] || region}</div>
+                                        <div class="leader-type">${getLeaderName(leader)}</div>
+                                    </div>
+                                `;
+                        }
+                    });
+                }
+            }
+
+            document.getElementById('governmentStats').innerHTML = html || '<div style="color: #8888cc; font-size: 11px; text-align: center;">Нет данных</div>';
+        }
+
+        function getLeaderName(leaderId) {
+            const leaders = {
+                just: 'Справедливый',
+                reformer: 'Реформатор',
+                corrupt: 'Коррупционер',
+                conqueror: 'Завоеватель',
+                commander: 'Полководец',
+                hero: 'Герой',
+                greedy: 'Богач',
+                patron: 'Покровитель',
+                dealer: 'Делец',
+                wizard: 'Волшебник',
+                scientist: 'Ученый',
+                genius: 'Гений',
+                elder: 'Староста',
+                landlord: 'Помещик',
+                official: 'Чиновник'
+            };
+
+            return leaders[leaderId] || leaderId;
+        }
+
+        function setupEventListeners() {
+            // Панели
+            document.getElementById('leftPanelToggle').addEventListener('click', function () {
+                const panel = document.getElementById('leftPanel');
+                panel.classList.toggle('active');
+                this.style.left = panel.classList.contains('active') ? '280px' : '0';
+            });
+
+            document.getElementById('rightPanelToggle').addEventListener('click', function () {
+                const panel = document.getElementById('rightPanel');
+                panel.classList.toggle('active');
+                this.style.right = panel.classList.contains('active') ? '280px' : '0';
+            });
+
+            // Уведомления
+            document.getElementById('notificationBell').addEventListener('click', function () {
+                document.getElementById('rightPanel').classList.add('active');
+                document.getElementById('rightPanelToggle').style.right = '280px';
+                this.classList.remove('has-notifications');
+            });
+
+            // Редактирование карты
+            document.getElementById('editMapBtn').addEventListener('click', function () {
+                document.getElementById('editPanel').classList.add('active');
+            });
+
+            document.getElementById('editSettlementsBtn').addEventListener('click', function () {
+                isEditingSettlements = !isEditingSettlements;
+                this.classList.toggle('active');
+
+                // Обновляем курсор для всех поселений
+                document.querySelectorAll('.settlement').forEach(el => {
+                    el.style.cursor = isEditingSettlements ? 'grab' : 'pointer';
+                });
+            });
+
+            document.getElementById('editNatureBtn').addEventListener('click', function () {
+                isEditingNature = !isEditingNature;
+                this.classList.toggle('active');
+
+                // Обновляем курсор для всех элементов природы
+                document.querySelectorAll('.forest, .mountain, .river').forEach(el => {
+                    el.style.cursor = isEditingNature ? 'grab' : 'default';
+                });
+            });
+
+            document.getElementById('saveMapBtn').addEventListener('click', saveMapPositions);
+
+            document.getElementById('cancelEditBtn').addEventListener('click', function () {
+                document.getElementById('editPanel').classList.remove('active');
+                isEditingSettlements = false;
+                isEditingNature = false;
+
+                // Сбрасываем кнопки
+                document.getElementById('editSettlementsBtn').classList.remove('active');
+                document.getElementById('editNatureBtn').classList.remove('active');
+
+                // Сбрасываем курсоры
+                document.querySelectorAll('.settlement, .forest, .mountain, .river').forEach(el => {
+                    el.style.cursor = '';
+                });
+            });
+
+            // Закрытие модальных окон
+            document.getElementById('modalOverlay').addEventListener('click', function () {
+                hideChoiceModal();
+            });
+        }
+
+        function startWorldSimulation() {
+            // Очищаем старые таймеры
+            clearTimers();
+
+            // Обновляем статистику каждые 5 секунд
+            populationTimer = setInterval(() => {
+                updateStats();
+                renderPopulation();
+            }, POPULATION_UPDATE_INTERVAL);
+
+            // Генерируем события каждые 3 секунды
+            eventTimer = setInterval(generateRandomEvent, EVENT_INTERVAL);
+
+            // Предлагаем выбор каждые 20 секунд
+            choiceTimer = setInterval(generateChoice, CHOICE_INTERVAL);
+
+            // Начальные события
+            setTimeout(() => {
+                addEvent('Вселенная родилась, существа зародились', 'success');
+                addEvent('Законы вступили в силу', 'info');
+
+                // Проверяем законы
+                if (selectedLaws.includes('magic_ban')) {
+                    addEvent('Феи и магические существа недовольны запретом магии', 'warning');
+                    addEvent('Нарастает напряжение между магическими и немагическими расами', 'danger');
+                }
+
+                if (selectedLaws.includes('magic_unlimited')) {
+                    addEvent('Магическая энергия свободно течет по миру', 'success');
+                    addEvent('Появляются новые магические существа', 'info');
+                }
+
+            }, 1000);
+        }
+
+        function clearTimers() {
+            if (eventTimer) clearInterval(eventTimer);
+            if (choiceTimer) clearInterval(choiceTimer);
+            if (populationTimer) clearInterval(populationTimer);
+            if (choiceModalTimer) clearInterval(choiceModalTimer);
+        }
+
+        function addEvent(text, type = 'info') {
+            const eventsList = document.getElementById('eventsList');
+            const eventTime = new Date().toLocaleTimeString();
+
+            const eventHTML = `
+                    <div class="event-item ${type}">
+                        <span class="event-time">${eventTime}</span>
+                        <span class="event-text">${text}</span>
+                    </div>
+                `;
+
+            eventsList.insertAdjacentHTML('afterbegin', eventHTML);
+
+            // Ограничиваем количество событий
+            const events = eventsList.querySelectorAll('.event-item');
+            if (events.length > 15) {
+                events[events.length - 1].remove();
+            }
+
+            // Показываем уведомление
+            document.getElementById('notificationBell').classList.add('has-notifications');
+
+            // Автоматически прокручиваем к новому событию
+            eventsList.scrollTop = 0;
+        }
+
+        function generateRandomEvent() {
+            const events = [
+                { text: "Торговый караван прибыл в столицу", type: "info" },
+                { text: "Урожай этого года превзошел все ожидания", type: "success" },
+                { text: "На границе замечена активность неизвестных существ", type: "warning" },
+                { text: "Маги обнаружили древние руины", type: "info" },
+                { text: "В одном из регионов началось строительство нового города", type: "success" },
+                { text: "Ученые совершили важное открытие", type: "info" },
+                { text: "Народ празднует традиционный праздник", type: "success" },
+                { text: "В лесах появились новые виды растений", type: "info" },
+                { text: "Рыбаки сообщают о необычных уловах", type: "info" },
+                { text: "В горах обнаружены новые месторождения руды", type: "success" },
+                { text: "Небольшое землетрясение в горном регионе", type: "warning" },
+                { text: "Расцвели магические цветы в лесах эльфов", type: "info" },
+                { text: "Вампиры устроили ночной праздник", type: "info" },
+                { text: "Феи создали новый вид магических существ", type: "success" },
+                { text: "Конфликт из-за ресурсов на границе", type: "danger" },
+                { text: "Заключен торговый договор между расами", type: "success" },
+                { text: "Обнаружен древний артефакт", type: "info" },
+                { text: "Эпидемия в отдаленном поселении", type: "danger" },
+                { text: "Рождение редкого магического существа", type: "success" },
+                { text: "Засуха в сельскохозяйственных регионах", type: "warning" }
+            ];
+
+            // Выбираем случайное событие
+            const randomEvent = events[Math.floor(Math.random() * events.length)];
+
+            // Проверяем условия для особых событий
+            if (selectedLaws.includes('magic_ban') && Math.random() > 0.7) {
+                addEvent('Маги протестуют против запрета магии', 'danger');
+            } else if (selectedLaws.includes('magic_unlimited') && Math.random() > 0.7) {
+                addEvent('Магический всплеск создал новые виды существ', 'success');
+            } else if (selectedLaws.includes('dictatorship') && Math.random() > 0.7) {
+                addEvent('Народ недоволен жесткой диктатурой', 'warning');
+            } else {
+                addEvent(randomEvent.text, randomEvent.type);
+            }
+        }
+
+        function generateChoice() {
+            const choices = [
+                {
+                    text: "Феи хотят закончить войну, вампиры все же против. Ваше решение?",
+                    options: [
+                        { text: "Закончить войну", effect: "Мир восстановлен, но вампиры недовольны" },
+                        { text: "Продолжить кровопролитие", effect: "Война продолжается, больше жертв" },
+                        { text: "Найти компромисс", effect: "Трудные переговоры, временное перемирие" }
+                    ]
+                },
+                {
+                    text: "Экономический кризис требует мер. Что предпринять?",
+                    options: [
+                        { text: "Повысить налоги", effect: "Казна пополнена, народ недоволен" },
+                        { text: "Сократить расходы", effect: "Бюджет сбалансирован, проекты заморожены" },
+                        { text: "Взять займ у других рас", effect: "Проблемы решены, но растет долг" }
+                    ]
+                },
+                {
+                    text: "Маги хотят больше свободы, народ боится их силы. Ваш указ?",
+                    options: [
+                        { text: "Разрешить магические исследования", effect: "Магия развивается, народ беспокоится" },
+                        { text: "Ограничить магию", effect: "Народ спокоен, маги недовольны" },
+                        { text: "Создать совет по контролю магии", effect: "Баланс сил, но бюрократия" }
+                    ]
+                },
+                {
+                    text: "Обнаружены древние руины с опасными артефактами. Что делать?",
+                    options: [
+                        { text: "Исследовать руины", effect: "Возможные открытия, но риск опасностей" },
+                        { text: "Запечатать руины", effect: "Безопасность, но потеря знаний" },
+                        { text: "Создать охрану вокруг руин", effect: "Баланс безопасности и исследований" }
+                    ]
+                },
+                {
+                    text: "Конфликт между расами из-за ресурсов. Ваше решение?",
+                    options: [
+                        { text: "Разделить ресурсы поровну", effect: "Справедливость, но может не хватить всем" },
+                        { text: "Отдать сильнейшей расе", effect: "Эффективность, но недовольство других" },
+                        { text: "Найти альтернативные ресурсы", effect: "Инновации, но требуется время" }
+                    ]
+                }
+            ];
+
+            const choice = choices[Math.floor(Math.random() * choices.length)];
+            showChoiceModal(choice);
+        }
+
+        function showChoiceModal(choice) {
+            const modal = document.getElementById('choiceModal');
+            const text = document.getElementById('choiceText');
+            const options = document.getElementById('choiceOptions');
+            const timerBar = document.getElementById('choiceTimerBar');
+            const timerCount = document.getElementById('timerCount');
+
+            text.textContent = choice.text;
+            options.innerHTML = '';
+
+            choice.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'choice-option';
+                optionElement.textContent = option.text;
+                optionElement.addEventListener('click', () => {
+                    handleChoice(option.effect);
+                    hideChoiceModal();
+                });
+                options.appendChild(optionElement);
+            });
+
+            // Таймер на 7 секунд
+            let timeLeft = CHOICE_TIMER / 1000;
+            timerCount.textContent = timeLeft;
+            timerBar.style.width = '100%';
+
+            clearInterval(choiceModalTimer);
+            choiceModalTimer = setInterval(() => {
+                timeLeft--;
+                timerCount.textContent = timeLeft;
+                timerBar.style.width = `${(timeLeft / (CHOICE_TIMER / 1000)) * 100}%`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(choiceModalTimer);
+                    // Автоматический выбор случайного варианта
+                    const randomOption = Math.floor(Math.random() * choice.options.length);
+                    handleChoice(choice.options[randomOption].effect);
+                    hideChoiceModal();
+                }
+            }, 1000);
+
+            // Показываем модальное окно
+            document.getElementById('modalOverlay').classList.add('active');
+            modal.classList.add('active');
+        }
+
+        function hideChoiceModal() {
+            const modal = document.getElementById('choiceModal');
+            clearInterval(choiceModalTimer);
+
+            document.getElementById('modalOverlay').classList.remove('active');
+            modal.classList.remove('active');
+        }
+
+        function handleChoice(effect) {
+            addEvent(`Принято решение: ${effect}`, 'info');
+
+            // Эффекты от выбора
+            if (effect.includes('войну') || effect.includes('кровопролитие')) {
+                addEvent('Напряжение в мире возрастает', 'danger');
+            } else if (effect.includes('мир') || effect.includes('перемирие')) {
+                addEvent('Напряжение в мире снижается', 'success');
+            } else if (effect.includes('налоги')) {
+                addEvent('Экономика улучшается, но народ недоволен', 'warning');
+            } else if (effect.includes('маги')) {
+                addEvent('Магическая ситуация в мире меняется', 'info');
+            }
+        }
+
+        // Сохраняем карту при закрытии страницы
+        window.addEventListener('beforeunload', function () {
+            saveMapPositions();
+        });
+    </script>
+</body>
+</html>

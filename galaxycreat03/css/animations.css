@@ -1,0 +1,291 @@
+
+
+@keyframes button-press {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    50% {
+        transform: scale(0.95);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+}
+
+.nav-btn, .cta-button {
+    animation: float 3s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * 0.2s);
+}
+
+    .nav-btn:active, .cta-button:active {
+        animation: button-press 0.3s ease;
+    }
+
+/* Анимации для планет */
+.planet-option {
+    transition: all 0.5s ease;
+    position: relative;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+    .planet-option:hover {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+/* Анимация для Виридии (бабочки) */
+@keyframes butterfly {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(100px, -100px) rotate(10deg);
+        opacity: 0;
+    }
+}
+
+.planet-viridia:hover::after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: radial-gradient(circle, #ff00ff, transparent);
+    border-radius: 50%;
+    animation: butterfly 2s linear infinite;
+    top: 20%;
+    left: 20%;
+}
+
+.planet-viridia:hover::before {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, #0ff0fc, transparent);
+    border-radius: 50%;
+    animation: butterfly 2.5s linear infinite 0.5s;
+    top: 40%;
+    left: 10%;
+}
+
+/* Анимация для Драскоры (чернила) */
+@keyframes ink-drop {
+    0% {
+        transform: translateY(-100px) scale(0);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(100px) scale(1);
+        opacity: 0;
+    }
+}
+
+@keyframes ink-splash {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+.planet-drascora:hover::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #330033;
+    border-radius: 50%;
+    animation: ink-drop 1.5s ease-in infinite;
+    top: 10%;
+    left: 50%;
+}
+
+.planet-drascora:hover::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #660066;
+    border-radius: 50%;
+    animation: ink-splash 1s ease-out infinite 0.2s;
+    top: 60%;
+    left: 30%;
+}
+
+/* Анимация появления элементов */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feature-card, .step {
+    animation: fadeInUp 0.6s ease forwards;
+    opacity: 0;
+}
+
+    .feature-card:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    .feature-card:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .feature-card:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    .feature-card:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+
+    .step:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    .step:nth-child(2) {
+        animation-delay: 0.3s;
+    }
+
+    .step:nth-child(3) {
+        animation-delay: 0.5s;
+    }
+
+    .step:nth-child(4) {
+        animation-delay: 0.7s;
+    }
+
+    .step:nth-child(5) {
+        animation-delay: 0.9s;
+    }
+
+/* Анимация перехода между страницами */
+.page-transition {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 9998;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+/* animations.css - дополнение */
+
+/* Стили для экрана загрузки */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+    /* Экран загрузки скрыт по умолчанию */
+    .loading-screen:not(.active) {
+        display: none;
+    }
+
+/* Когда страница загружается при переходе */
+body.page-transitioning .loading-screen {
+    display: flex;
+    opacity: 1;
+}
+
+/* Логотип на экране загрузки */
+.logo-loading {
+    position: relative;
+    animation: pulse 2s infinite;
+}
+
+.loading-logo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.logo-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--neon-blue) 0%, transparent 70%);
+    opacity: 0.5;
+    animation: glow-pulse 3s infinite;
+}
+/* Анимация пульсации для уведомлений */
+@keyframes pulse-notification {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 0, 255, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(255, 0, 255, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 0, 255, 0);
+    }
+}
+
+.notification-bell {
+    animation: pulse-notification 2s infinite;
+}
+
+/* Анимация для полосы загрузки выбора */
+@keyframes choice-timer {
+    from {
+        width: 100%;
+    }
+
+    to {
+        width: 0%;
+    }
+}
+
+.choice-timer-bar {
+    animation: choice-timer 10s linear forwards;
+}
